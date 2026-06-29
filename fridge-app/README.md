@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# Forkcast — app source
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is the application code. For the project overview, screenshots, architecture, and roadmap, see the [root README](../README.md).
 
-Currently, two official plugins are available:
+## Quick start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server with HMR |
+| `npm run build` | `tsc -b` type-check, then production build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | oxlint |
+
+## Adding UI components
+
+This project uses shadcn/ui (Nova preset). Add primitives with:
+
+```bash
+npx shadcn@latest add <component-name>
+```
+
+Verify it actually writes to `src/components/ui/` and not a stray `@/` directory at the repo root — the path-alias resolution has misfired before on this machine.
