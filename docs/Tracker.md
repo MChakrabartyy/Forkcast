@@ -23,6 +23,12 @@
 | Settings sheet + onboarding flow | 0 | Done | `SettingsSheet.tsx`, `Onboarding.tsx` |
 | Real food photography on suggestion cards | 0 | Done | 10 verified Unsplash photos, one per dish category, with gradient+icon fallback on load failure |
 | Full ingredient lists per recipe | 0 | Done | `mock.ts` |
+| Rename to Forkcast (Vercel project + URL) | 0 | Done | https://forkcast-manishas-projects-80cd5577.vercel.app (SSO protection disabled for public demo access) |
+| Butter-yellow primary palette (replacing orange) | 0 | Done | `index.css`, both light/dark |
+| Goals + diet onboarding/Settings, diet-aware filtering | 0 | Done | `lib/goals.ts`, wired into Tonight/Discover via `pickTonightSuggestions`/`compatibleWithDiet` |
+| Recipe detail sheet (full steps + goal-aware calorie note) | 0 | Done | `RecipeDetailSheet.tsx` |
+| Mock receipt scan flow | 0 | Done | `ReceiptScanSheet.tsx`, Pantry screen |
+| Git repo + push | 0 | Done | https://github.com/MChakrabartyy/Forkcast |
 | Supabase project + profiles/pantry_items tables | 1 | Not started | Needed sooner than originally planned — receipt upload and real personalization depend on it |
 | Google Calendar OAuth + time-tier Edge Function | 1 | Not started | |
 | Spoonacular integration + recommendation scorer | 1 | Not started | |
