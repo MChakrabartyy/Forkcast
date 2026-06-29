@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vercel/
+*.local
+.DS_Store
+CLAUDE-FABLE-5.md

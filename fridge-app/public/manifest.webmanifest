@@ -1,0 +1,12 @@
+{
+  "name": "Forkcast",
+  "short_name": "Forkcast",
+  "description": "Dinner, decided. Calendar + pantry + health + budget in one suggestion.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fef6ed",
+  "theme_color": "#ea580c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
