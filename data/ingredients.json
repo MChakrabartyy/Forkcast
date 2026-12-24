@@ -1,0 +1,6016 @@
+[
+{
+"id": "potatoes",
+"name": "Potatoes",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"potato",
+"potatoes",
+"yukon gold",
+"spuds"
+],
+"keeps": {
+"cupboard": [
+30,
+60
+],
+"fridge": [
+7,
+14
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Potatoes"
+},
+{
+"id": "sweet-potatoes",
+"name": "Sweet potatoes",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"sweet potato",
+"sweet potatoes",
+"yam",
+"yams",
+"sweet pototoes"
+],
+"keeps": {
+"cupboard": [
+14,
+21
+]
+},
+"source": "Yams/sweet potatoes"
+},
+{
+"id": "onions",
+"name": "Onions",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"onion",
+"onions",
+"yellow onion",
+"white onion",
+"red onion",
+"red onions",
+"brown onion"
+],
+"keeps": {
+"cupboard": [
+30,
+30
+],
+"fridge": [
+60,
+60
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Onions (yellow, white, red, etc.)"
+},
+{
+"id": "shallots",
+"name": "Shallots",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"shallot",
+"shallots"
+],
+"keeps": {
+"cupboard": [
+30,
+30
+],
+"fridge": [
+60,
+60
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Onions (yellow, white, red, etc.)"
+},
+{
+"id": "garlic",
+"name": "Garlic",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"garlic",
+"garlic clove",
+"garlic cloves",
+"clove garlic",
+"cloves garlic",
+"cloves of garlic",
+"clove of garlic",
+"garlics"
+],
+"keeps": {
+"cupboard": [
+30,
+30
+],
+"fridge": [
+3,
+14
+],
+"freezer": [
+30,
+30
+]
+},
+"source": "Garlic"
+},
+{
+"id": "ginger",
+"name": "Ginger",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"ginger",
+"fresh ginger",
+"ginger root",
+"gingerroot",
+"galangal"
+],
+"keeps": {
+"cupboard": [
+2,
+5
+],
+"fridge": [
+14,
+21
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Ginger root"
+},
+{
+"id": "scallions",
+"name": "Scallions",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"scallion",
+"scallions",
+"spring onion",
+"spring onions",
+"green onion",
+"green onions"
+],
+"keeps": {
+"cupboard": [
+30,
+30
+],
+"fridge": [
+7,
+7
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Onions (spring or green)"
+},
+{
+"id": "leeks",
+"name": "Leeks",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"leek",
+"leeks"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Leeks"
+},
+{
+"id": "carrots",
+"name": "Carrots",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"carrot",
+"carrots"
+],
+"keeps": {
+"fridge": [
+14,
+21
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Carrots, parsnips"
+},
+{
+"id": "parsnips",
+"name": "Parsnips",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"parsnip",
+"parsnips"
+],
+"keeps": {
+"fridge": [
+14,
+21
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Carrots, parsnips"
+},
+{
+"id": "celery",
+"name": "Celery",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"celery",
+"celery stalk",
+"celery stalks"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Celery"
+},
+{
+"id": "celeriac",
+"name": "Celery root",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"celeriac",
+"celery root"
+],
+"keeps": {
+"fridge": [
+7,
+7
+]
+},
+"source": "Celery root"
+},
+{
+"id": "tomatoes",
+"name": "Tomatoes",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"tomato",
+"tomatoes",
+"fresh tomatoes",
+"roma tomatoes",
+"plum tomatoes"
+],
+"keeps": {
+"cupboard": [
+7,
+7
+]
+},
+"source": "Rusk"
+},
+{
+"id": "cherry-tomatoes",
+"name": "Cherry tomatoes",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cherry tomato",
+"cherry tomatoes",
+"grape tomatoes"
+],
+"keeps": {
+"cupboard": [
+10,
+10
+],
+"fridge": [
+5,
+5
+]
+},
+"source": "Cherry tomatoes"
+},
+{
+"id": "bell-peppers",
+"name": "Bell peppers",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"bell pepper",
+"bell peppers",
+"green pepper",
+"green peppers",
+"red pepper",
+"red peppers",
+"yellow pepper",
+"peppers",
+"capsicum",
+"paprika peppers",
+"sweet pepper",
+"sweet peppers",
+"green bell pepper",
+"red bell pepper"
+],
+"keeps": {
+"fridge": [
+4,
+14
+],
+"freezer": [
+180,
+240
+]
+},
+"source": "Peppers"
+},
+{
+"id": "chilies",
+"name": "Fresh chilies",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"fresh chili",
+"chilies",
+"chillies",
+"jalapeño",
+"jalapeno",
+"jalapeños",
+"jalapenos",
+"chili pepper",
+"chilli pepper",
+"chili peppers",
+"chilli peppers",
+"hot pepper",
+"hot peppers",
+"serrano",
+"red chili",
+"red chilies",
+"green chili",
+"green chilies",
+"green chilli",
+"red chilli",
+"diced chilli peppers",
+"siling labuyo",
+"chilli",
+"scotch bonnet",
+"jalepenos",
+"chili"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+270,
+270
+]
+},
+"source": "Hot peppers"
+},
+{
+"id": "cucumber",
+"name": "Cucumber",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"cucumber",
+"cucumbers"
+],
+"keeps": {
+"fridge": [
+4,
+6
+]
+},
+"source": "Cucumbers"
+},
+{
+"id": "zucchini",
+"name": "Zucchini",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"zucchini",
+"zucchinis",
+"courgette",
+"courgettes",
+"zuccini"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+300,
+300
+]
+},
+"source": "Zucchini (fresh, whole)"
+},
+{
+"id": "eggplant",
+"name": "Eggplant",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"eggplant",
+"eggplants",
+"aubergine",
+"aubergines"
+],
+"keeps": {
+"cupboard": [
+1,
+1
+],
+"fridge": [
+4,
+7
+],
+"freezer": [
+180,
+240
+]
+},
+"source": "Eggplant"
+},
+{
+"id": "winter-squash",
+"name": "Winter squash",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"butternut squash",
+"winter squash",
+"squash",
+"kabocha",
+"kalabasa"
+],
+"keeps": {
+"cupboard": [
+14,
+42
+],
+"fridge": [
+30,
+90
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Squash (winter)"
+},
+{
+"id": "pumpkin",
+"name": "Pumpkin",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"pumpkin",
+"pumpkins"
+],
+"keeps": {
+"cupboard": [
+60,
+90
+],
+"fridge": [
+90,
+150
+]
+},
+"source": "Pumpkins"
+},
+{
+"id": "broccoli",
+"name": "Broccoli",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"broccoli",
+"broccoli florets",
+"broccli"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Broccoli and broccoli raab (rapini)"
+},
+{
+"id": "cauliflower",
+"name": "Cauliflower",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"cauliflower"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Cauliflower"
+},
+{
+"id": "cabbage",
+"name": "Cabbage",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"cabbage",
+"white cabbage",
+"green cabbage",
+"red cabbage",
+"napa cabbage",
+"savoy cabbage",
+"coleslaw mix",
+"bok choy"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Cabbage"
+},
+{
+"id": "brussels-sprouts",
+"name": "Brussels sprouts",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"brussels sprouts",
+"brussel sprouts"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Brussels sprouts"
+},
+{
+"id": "spinach",
+"name": "Spinach",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"spinach",
+"baby spinach"
+],
+"keeps": {
+"fridge": [
+3,
+7
+]
+},
+"source": "Lettuce (leaf, spinach)"
+},
+{
+"id": "kale",
+"name": "Kale",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"kale"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+240,
+360
+]
+},
+"source": "Kale"
+},
+{
+"id": "arugula",
+"name": "Arugula",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"arugula",
+"rocket"
+],
+"keeps": {
+"fridge": [
+3,
+7
+]
+},
+"source": "Arugula"
+},
+{
+"id": "lettuce",
+"name": "Lettuce",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"lettuce",
+"romaine",
+"iceberg",
+"salad leaves"
+],
+"keeps": {
+"fridge": [
+7,
+14
+]
+},
+"source": "Lettuce (iceberg, romaine)"
+},
+{
+"id": "chard",
+"name": "Swiss chard",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"chard",
+"swiss chard"
+],
+"keeps": {
+"fridge": [
+7,
+14
+]
+},
+"source": "Swiss chard"
+},
+{
+"id": "collard-greens",
+"name": "Collard greens",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"collard greens",
+"collards"
+],
+"keeps": {
+"fridge": [
+1,
+4
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Greens"
+},
+{
+"id": "mushrooms",
+"name": "Mushrooms",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"mushroom",
+"mushrooms",
+"champignons",
+"button mushrooms",
+"baby bella"
+],
+"keeps": {
+"fridge": [
+3,
+7
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Mushrooms"
+},
+{
+"id": "green-beans",
+"name": "Green beans",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"green beans",
+"green bean",
+"string beans"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+240,
+240
+]
+},
+"source": "Beans and peas (green, fava, lima, soybean, wax, snow, sugar snap)"
+},
+{
+"id": "snap-peas",
+"name": "Snap peas",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"snap peas",
+"snow peas",
+"sugar snap peas"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+240,
+240
+]
+},
+"source": "Beans and peas (green, fava, lima, soybean, wax, snow, sugar snap)"
+},
+{
+"id": "asparagus",
+"name": "Asparagus",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"asparagus"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+150,
+150
+]
+},
+"source": "Asparagus"
+},
+{
+"id": "beets",
+"name": "Beets",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"beet",
+"beets",
+"beetroot",
+"beetroots"
+],
+"keeps": {
+"cupboard": [
+1,
+1
+],
+"fridge": [
+7,
+14
+],
+"freezer": [
+180,
+240
+]
+},
+"source": "Beets"
+},
+{
+"id": "radishes",
+"name": "Radishes",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"radish",
+"radishes",
+"pickled daikon",
+"daikon"
+],
+"keeps": {
+"fridge": [
+10,
+14
+]
+},
+"source": "Radishes"
+},
+{
+"id": "turnips",
+"name": "Turnips",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"turnip",
+"turnips"
+],
+"keeps": {
+"fridge": [
+14,
+14
+],
+"freezer": [
+240,
+300
+]
+},
+"source": "Turnips"
+},
+{
+"id": "rutabaga",
+"name": "Rutabaga",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"rutabaga",
+"swede"
+],
+"keeps": {
+"cupboard": [
+7,
+7
+],
+"fridge": [
+14,
+21
+],
+"freezer": [
+240,
+300
+]
+},
+"source": "Rutabagas"
+},
+{
+"id": "fennel",
+"name": "Fennel",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"fennel bulb",
+"fennel bulbs",
+"fennel",
+"fennels"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Celery"
+},
+{
+"id": "corn",
+"name": "Corn",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"corn on the cob",
+"corn",
+"sweetcorn",
+"sweet corn",
+"corn kernels"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+240,
+240
+]
+},
+"source": "Corn on the cob"
+},
+{
+"id": "bean-sprouts",
+"name": "Bean sprouts",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"bean sprouts",
+"sprouts",
+"beansprouts"
+],
+"keeps": {
+"fridge": [
+5,
+10
+]
+},
+"source": "Bean sprouts"
+},
+{
+"id": "avocado",
+"name": "Avocado",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"avocado",
+"avocados",
+"avacado"
+],
+"keeps": {
+"fridge": [
+3,
+4
+]
+},
+"source": "Avocados"
+},
+{
+"id": "parsley",
+"name": "Parsley",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"parsley",
+"fresh parsley",
+"flat leaf parsley",
+"parsely"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+90,
+120
+]
+},
+"source": "Rusk"
+},
+{
+"id": "cilantro",
+"name": "Cilantro",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"cilantro",
+"fresh coriander",
+"coriander leaves",
+"coriander leaf",
+"fresh cilantro"
+],
+"keeps": {
+"cupboard": [
+7,
+14
+],
+"fridge": [
+14,
+21
+]
+},
+"source": "Cilantro"
+},
+{
+"id": "basil",
+"name": "Basil",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"basil",
+"fresh basil",
+"basil leaves"
+],
+"keeps": {
+"cupboard": [
+5,
+5
+],
+"fridge": [
+10,
+10
+]
+},
+"source": "Basil (fresh)"
+},
+{
+"id": "mint",
+"name": "Mint",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"mint",
+"fresh mint",
+"mint leaves"
+],
+"keeps": {
+"cupboard": [
+7,
+14
+],
+"fridge": [
+14,
+21
+]
+},
+"source": "Mint"
+},
+{
+"id": "dill",
+"name": "Dill",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"dill",
+"dill weed",
+"fresh dill"
+],
+"keeps": {
+"fridge": [
+7,
+10
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Herbs"
+},
+{
+"id": "chives",
+"name": "Chives",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"chives"
+],
+"keeps": {
+"cupboard": [
+7,
+14
+],
+"fridge": [
+14,
+21
+]
+},
+"source": "Chives"
+},
+{
+"id": "rosemary",
+"name": "Rosemary",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"rosemary"
+],
+"keeps": {
+"cupboard": [
+7,
+14
+],
+"fridge": [
+14,
+21
+]
+},
+"source": "Rosemary"
+},
+{
+"id": "thyme",
+"name": "Thyme",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"thyme"
+],
+"keeps": {
+"cupboard": [
+7,
+14
+],
+"fridge": [
+14,
+21
+]
+},
+"source": "Thyme"
+},
+{
+"id": "sage",
+"name": "Sage",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"sage",
+"sage leaves"
+],
+"keeps": {
+"fridge": [
+7,
+10
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Herbs"
+},
+{
+"id": "lemongrass",
+"name": "Lemongrass",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"lemongrass"
+],
+"keeps": {
+"fridge": [
+7,
+9
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Lemongrass"
+},
+{
+"id": "lemons",
+"name": "Lemons",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"lemon",
+"lemons",
+"lemon zest"
+],
+"keeps": {
+"cupboard": [
+10,
+10
+],
+"fridge": [
+10,
+21
+]
+},
+"source": "Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)"
+},
+{
+"id": "lemon-juice",
+"name": "Lemon juice",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"lemon juice",
+"juice of lemon",
+"juice of a lemon",
+"lemon concentrate"
+],
+"keeps": {
+"cupboard": [
+360,
+540
+]
+},
+"source": "Lemon juice"
+},
+{
+"id": "limes",
+"name": "Limes",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"lime",
+"limes",
+"lime juice"
+],
+"keeps": {
+"cupboard": [
+10,
+10
+],
+"fridge": [
+10,
+21
+]
+},
+"source": "Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)"
+},
+{
+"id": "oranges",
+"name": "Oranges",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"orange",
+"oranges",
+"orange zest",
+"orange juice"
+],
+"keeps": {
+"cupboard": [
+10,
+10
+],
+"fridge": [
+10,
+21
+]
+},
+"source": "Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)"
+},
+{
+"id": "apples",
+"name": "Apples",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"apple",
+"apples"
+],
+"keeps": {
+"cupboard": [
+21,
+21
+],
+"fridge": [
+28,
+42
+],
+"freezer": [
+240,
+240
+]
+},
+"source": "Apples"
+},
+{
+"id": "pears",
+"name": "Pears",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"pear",
+"pears"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+60,
+60
+]
+},
+"source": "Peaches, nectarines, plums, pears, sapote"
+},
+{
+"id": "bananas",
+"name": "Bananas",
+"aisle": "produce",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"banana",
+"bananas"
+],
+"keeps": {
+"cupboard": [
+5,
+5
+]
+},
+"source": "Rusk"
+},
+{
+"id": "strawberries",
+"name": "Strawberries",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"strawberry",
+"strawberries"
+],
+"keeps": {
+"fridge": [
+2,
+3
+],
+"freezer": [
+240,
+360
+]
+},
+"source": "Strawberries"
+},
+{
+"id": "blueberries",
+"name": "Blueberries",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"blueberry",
+"blueberries"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+240,
+360
+]
+},
+"source": "Blueberries"
+},
+{
+"id": "berries",
+"name": "Mixed berries",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"berries",
+"raspberries",
+"blackberries",
+"fruit of your choice",
+"fruit"
+],
+"keeps": {
+"fridge": [
+3,
+6
+],
+"freezer": [
+360,
+360
+]
+},
+"source": "Berries (blackberries, boysenberries, currant)"
+},
+{
+"id": "pineapple",
+"name": "Pineapple",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"pineapple",
+"pineapple chunks"
+],
+"keeps": {
+"fridge": [
+5,
+7
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Pineapple"
+},
+{
+"id": "plums",
+"name": "Plums",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"plum",
+"plums"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+60,
+60
+]
+},
+"source": "Peaches, nectarines, plums, pears, sapote"
+},
+{
+"id": "pomegranate",
+"name": "Pomegranate",
+"aisle": "produce",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"pomegranate"
+],
+"keeps": {
+"cupboard": [
+2,
+5
+],
+"fridge": [
+30,
+90
+],
+"freezer": [
+300,
+360
+]
+},
+"source": "Pomegranate"
+},
+{
+"id": "bread",
+"name": "Bread",
+"aisle": "bakery",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"bread",
+"white bread",
+"sliced bread",
+"slices of bread",
+"stale bread",
+"loaf of bread",
+"sandwich bread",
+"toast",
+"baguette",
+"ciabatta",
+"sourdough bread",
+"sourdough",
+"crusty bread",
+"bread slices",
+"brioche"
+],
+"keeps": {
+"cupboard": [
+14,
+18
+],
+"freezer": [
+90,
+150
+]
+},
+"source": "Commercial bread products (including pan breads, flat breads, rolls, and buns)"
+},
+{
+"id": "rolls",
+"name": "Rolls and buns",
+"aisle": "bakery",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"rolls",
+"buns",
+"sub roll",
+"sub rolls",
+"bread rolls",
+"hamburger buns",
+"burger buns",
+"english muffins",
+"english muffin"
+],
+"keeps": {
+"cupboard": [
+14,
+18
+],
+"freezer": [
+90,
+150
+]
+},
+"source": "Commercial bread products (including pan breads, flat breads, rolls, and buns)"
+},
+{
+"id": "pita",
+"name": "Pita and flatbread",
+"aisle": "bakery",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"pita",
+"pitas",
+"pita bread",
+"naan",
+"flatbread",
+"flatbreads"
+],
+"keeps": {
+"cupboard": [
+14,
+18
+],
+"freezer": [
+90,
+150
+]
+},
+"source": "Commercial bread products (including pan breads, flat breads, rolls, and buns)"
+},
+{
+"id": "tortillas",
+"name": "Tortillas",
+"aisle": "bakery",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"tortilla",
+"tortillas",
+"flour tortillas",
+"flour tortilla",
+"wraps",
+"wrap"
+],
+"keeps": {
+"cupboard": [
+90,
+90
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Tortillas (flour)"
+},
+{
+"id": "corn-tortillas",
+"name": "Corn tortillas",
+"aisle": "bakery",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"corn tortillas",
+"corn tortilla"
+],
+"keeps": {
+"cupboard": [
+25,
+45
+],
+"fridge": [
+60,
+90
+]
+},
+"source": "Tortillas (corn)"
+},
+{
+"id": "puff-pastry",
+"name": "Puff pastry",
+"aisle": "frozen",
+"home": "freezer",
+"flags": [
+"gluten"
+],
+"aliases": [
+"puff pastry",
+"pastry"
+],
+"keeps": {
+"freezer": [
+360,
+360
+]
+},
+"source": "Puff pastry"
+},
+{
+"id": "pizza-dough",
+"name": "Pizza dough",
+"aisle": "bakery",
+"home": "fridge",
+"flags": [
+"gluten"
+],
+"aliases": [
+"pizza dough",
+"dough"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+360,
+360
+]
+},
+"source": "Dough (commercial (bread or cookie))"
+},
+{
+"id": "shortcrust",
+"name": "Pie crust",
+"aisle": "frozen",
+"home": "freezer",
+"flags": [
+"gluten"
+],
+"aliases": [
+"shortcrust pastry",
+"pie crust",
+"shortcrust"
+],
+"keeps": {
+"freezer": [
+60,
+60
+]
+},
+"source": "Pie crust (refrigerated)"
+},
+{
+"id": "chicken-breast",
+"name": "Chicken breast",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"chicken breast",
+"chicken breasts",
+"boneless skinless chicken breasts",
+"boneless chicken breast",
+"chicken fillet",
+"chicken",
+"chicken meat",
+"boneless chicken",
+"diced chicken"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+270,
+270
+]
+},
+"source": "Chicken parts (breast halves, boneless)"
+},
+{
+"id": "chicken-thighs",
+"name": "Chicken thighs",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"chicken thigh",
+"chicken thighs",
+"chicken legs",
+"chicken leg",
+"chicken drumsticks",
+"chicken quarters"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+270,
+270
+]
+},
+"source": "Chicken parts (legs or thighs)"
+},
+{
+"id": "whole-chicken",
+"name": "Whole chicken",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"whole chicken",
+"chicken pieces"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+360,
+360
+]
+},
+"source": "Chicken (whole)"
+},
+{
+"id": "chicken-wings",
+"name": "Chicken wings",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"chicken wings"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+270,
+270
+]
+},
+"source": "Chicken parts (legs or thighs)"
+},
+{
+"id": "cooked-chicken",
+"name": "Cooked chicken",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"cooked chicken",
+"rotisserie chicken",
+"shredded chicken"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+120,
+180
+]
+},
+"source": "Cooked poultry dishes"
+},
+{
+"id": "chicken-liver",
+"name": "Chicken liver",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"chicken liver",
+"chicken livers",
+"liver"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+90,
+120
+]
+},
+"source": "Giblets"
+},
+{
+"id": "turkey",
+"name": "Turkey",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"turkey",
+"ground turkey",
+"turkey breast"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+270,
+270
+]
+},
+"source": "Turkey parts (breast halves, boneless)"
+},
+{
+"id": "ground-beef",
+"name": "Ground beef",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"ground beef",
+"beef mince",
+"minced beef",
+"minced meat",
+"ground meat",
+"mince",
+"hamburger meat",
+"hamburger",
+"mincemeat"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+90,
+120
+]
+},
+"source": "Beef (ground)"
+},
+{
+"id": "stewing-beef",
+"name": "Stewing beef",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"stewing beef",
+"beef chuck",
+"chuck roast",
+"beef stew meat",
+"stew meat",
+"beef",
+"beef shank",
+"diced beef",
+"beef chunks",
+"beef meat",
+"beef cubes",
+"chuck",
+"beef brisket",
+"beef short ribs"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Beef (stew, cubes)"
+},
+{
+"id": "steak",
+"name": "Beef steak",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"steak",
+"steaks",
+"flank steak",
+"sirloin",
+"beef sirloin",
+"skirt steak",
+"beef tenderloin",
+"rump steak",
+"beef strips",
+"ribeye"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Beef (steaks)"
+},
+{
+"id": "veal",
+"name": "Veal",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"veal"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Veal (leg rump or round roast, boneless)"
+},
+{
+"id": "lamb",
+"name": "Lamb",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat"
+],
+"aliases": [
+"lamb",
+"lamb shoulder",
+"leg of lamb",
+"ground lamb",
+"lamb leg"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Lamb (stew meat, pieces)"
+},
+{
+"id": "pork-chops",
+"name": "Pork chops",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"pork chop",
+"pork chops",
+"porkchops",
+"pork loin",
+"pork cutlets",
+"pork steaks"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Pork (loin chops, bone-in)"
+},
+{
+"id": "pork-shoulder",
+"name": "Pork shoulder",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"pork shoulder",
+"pork butt",
+"pork",
+"pork neck",
+"pork meat"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Pork (shoulder)"
+},
+{
+"id": "pork-belly",
+"name": "Pork belly",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"pork belly"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Pork (shoulder)"
+},
+{
+"id": "pork-tenderloin",
+"name": "Pork tenderloin",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"pork tenderloin",
+"pork fillet"
+],
+"keeps": {
+"fridge": [
+3,
+5
+],
+"freezer": [
+120,
+360
+]
+},
+"source": "Pork (tenderloin)"
+},
+{
+"id": "ground-pork",
+"name": "Ground pork",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"ground pork",
+"minced pork",
+"pork mince"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+90,
+120
+]
+},
+"source": "Pork (ground)"
+},
+{
+"id": "bacon",
+"name": "Bacon",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"bacon",
+"bacon cubes",
+"smoked bacon",
+"lardons",
+"streaky bacon",
+"bacon rashers"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+30,
+30
+]
+},
+"source": "Bacon"
+},
+{
+"id": "pancetta",
+"name": "Pancetta",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"pancetta",
+"guanciale",
+"prosciutto"
+],
+"keeps": {
+"fridge": [
+60,
+90
+],
+"freezer": [
+30,
+30
+]
+},
+"source": "Prosciutto"
+},
+{
+"id": "ham",
+"name": "Ham",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"ham",
+"smoked ham",
+"ham slices",
+"cooked ham",
+"ham hock"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Ham (fully cooked, slices, half, or spiral cut)"
+},
+{
+"id": "sausages",
+"name": "Sausages",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"sausage",
+"sausages",
+"italian sausage",
+"italian sausages",
+"pork sausages",
+"chipolatas",
+"bratwurst",
+"spicy italian sausage"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Sausage (raw bulk type or patties)"
+},
+{
+"id": "smoked-sausage",
+"name": "Smoked sausage",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"smoked sausage",
+"kielbasa",
+"andouille",
+"andouille sausage",
+"blood sausage",
+"falukorv",
+"rookworst",
+"frankfurter"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Sausage (fully cooked smoked links, kielbasa)"
+},
+{
+"id": "chorizo",
+"name": "Chorizo",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"chorizo"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Chorizo (smoked and processed, uncooked)"
+},
+{
+"id": "salami",
+"name": "Salami",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"salami",
+"pepperoni"
+],
+"keeps": {
+"fridge": [
+14,
+14
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Salami (pre-packaged, luncheon/deli meat)"
+},
+{
+"id": "salmon",
+"name": "Salmon",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"fish"
+],
+"aliases": [
+"salmon",
+"salmon fillet",
+"salmon fillets"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+60,
+90
+]
+},
+"source": "Fatty fish (bluefish, catfish, mackerel, mullet, salmon, tuna, etc.)"
+},
+{
+"id": "smoked-salmon",
+"name": "Smoked salmon",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"fish"
+],
+"aliases": [
+"smoked salmon"
+],
+"keeps": {
+"fridge": [
+14,
+30
+],
+"freezer": [
+270,
+360
+]
+},
+"source": "Fish (cold smoked, air pack)"
+},
+{
+"id": "white-fish",
+"name": "White fish",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"fish"
+],
+"aliases": [
+"cod",
+"white fish",
+"haddock",
+"tilapia",
+"halibut",
+"fish fillets",
+"fish",
+"fish fillet",
+"salt cod",
+"salted cod",
+"monkfish",
+"anglerfish"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+180,
+240
+]
+},
+"source": "Lean fish (cod, flounder, haddock, halibut, sole, etc.)"
+},
+{
+"id": "trout",
+"name": "Trout",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"fish"
+],
+"aliases": [
+"trout",
+"mackerel"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+60,
+90
+]
+},
+"source": "Fatty fish (bluefish, catfish, mackerel, mullet, salmon, tuna, etc.)"
+},
+{
+"id": "shrimp",
+"name": "Shrimp",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"shellfish"
+],
+"aliases": [
+"shrimp",
+"shrimps",
+"prawns",
+"prawn"
+],
+"keeps": {
+"fridge": [
+1,
+3
+],
+"freezer": [
+180,
+540
+]
+},
+"source": "Shrimp, crayfish"
+},
+{
+"id": "clams",
+"name": "Clams",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"shellfish"
+],
+"aliases": [
+"clams",
+"clam",
+"mussels"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+60,
+90
+]
+},
+"source": "Live clams, mussels, crab, and oysters"
+},
+{
+"id": "squid",
+"name": "Squid",
+"aisle": "meat",
+"home": "fridge",
+"flags": [
+"shellfish"
+],
+"aliases": [
+"squid",
+"octopus"
+],
+"keeps": {
+"fridge": [
+1,
+3
+],
+"freezer": [
+180,
+540
+]
+},
+"source": "Squid"
+},
+{
+"id": "milk",
+"name": "Milk",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"milk",
+"whole milk"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+90,
+90
+]
+},
+"source": "Rusk"
+},
+{
+"id": "butter",
+"name": "Butter",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"butter",
+"unsalted butter",
+"salted butter"
+],
+"keeps": {
+"fridge": [
+30,
+60
+],
+"freezer": [
+180,
+270
+]
+},
+"source": "Butter"
+},
+{
+"id": "ghee",
+"name": "Ghee",
+"aisle": "dairy",
+"home": "cupboard",
+"flags": [
+"dairy"
+],
+"aliases": [
+"ghee",
+"clarified butter"
+],
+"keeps": {
+"cupboard": [
+180,
+240
+],
+"fridge": [
+365,
+730
+]
+},
+"source": "Ghee"
+},
+{
+"id": "eggs",
+"name": "Eggs",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"egg"
+],
+"aliases": [
+"egg",
+"eggs",
+"egg yolk",
+"egg yolks",
+"yolks",
+"yolk",
+"egg white",
+"egg whites"
+],
+"keeps": {
+"fridge": [
+21,
+35
+]
+},
+"source": "Eggs (in shell)"
+},
+{
+"id": "cream",
+"name": "Heavy cream",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"heavy cream",
+"cream",
+"whipping cream",
+"double cream",
+"heavy whipping cream",
+"cooking cream",
+"single cream",
+"light cream",
+"half and half"
+],
+"keeps": {
+"fridge": [
+10,
+10
+],
+"freezer": [
+90,
+120
+]
+},
+"source": "Cream (heavy)"
+},
+{
+"id": "sour-cream",
+"name": "Sour cream",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"sour cream",
+"creme fraiche",
+"crème fraîche",
+"crème fraiche",
+"smetana"
+],
+"keeps": {
+"fridge": [
+14,
+14
+]
+},
+"source": "Dips (sour cream based)"
+},
+{
+"id": "yogurt",
+"name": "Yogurt",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"yogurt",
+"yoghurt",
+"greek yogurt",
+"plain yogurt",
+"natural yogurt",
+"plain yoghurt"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+30,
+60
+]
+},
+"source": "Yogurt"
+},
+{
+"id": "buttermilk",
+"name": "Buttermilk",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"buttermilk"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+90,
+90
+]
+},
+"source": "Buttermilk"
+},
+{
+"id": "kefir",
+"name": "Kefir",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"kefir"
+],
+"keeps": {
+"fridge": [
+7,
+7
+]
+},
+"source": "Kefir (fermented milk)"
+},
+{
+"id": "parmesan",
+"name": "Parmesan",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"parmesan",
+"parmesan cheese",
+"parmigiano reggiano",
+"parmigiano",
+"grated parmesan"
+],
+"keeps": {
+"fridge": [
+180,
+180
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (hard such as cheddar, swiss, block parmesan)"
+},
+{
+"id": "pecorino",
+"name": "Pecorino",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"pecorino",
+"pecorino romano",
+"romano",
+"romano cheese"
+],
+"keeps": {
+"fridge": [
+180,
+180
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (hard such as cheddar, swiss, block parmesan)"
+},
+{
+"id": "cheddar",
+"name": "Cheddar",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"cheddar",
+"cheddar cheese",
+"cheese",
+"grated cheese",
+"shredded cheese",
+"sharp cheddar",
+"gouda",
+"mexican cheese blend",
+"yellow cheese",
+"monterey jack",
+"colby jack"
+],
+"keeps": {
+"fridge": [
+180,
+180
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (hard such as cheddar, swiss, block parmesan)"
+},
+{
+"id": "gruyere",
+"name": "Gruyère",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"gruyère",
+"gruyere",
+"emmental",
+"appenzeller",
+"swiss cheese",
+"emmentaler"
+],
+"keeps": {
+"fridge": [
+180,
+180
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (hard such as cheddar, swiss, block parmesan)"
+},
+{
+"id": "mozzarella",
+"name": "Mozzarella",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"mozzarella",
+"mozzarella cheese",
+"fresh mozzarella"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (soft such as brie, bel paese, goat)"
+},
+{
+"id": "feta",
+"name": "Feta",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"feta",
+"feta cheese"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (soft such as brie, bel paese, goat)"
+},
+{
+"id": "goat-cheese",
+"name": "Goat cheese",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"goat cheese"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (soft such as brie, bel paese, goat)"
+},
+{
+"id": "blue-cheese",
+"name": "Blue cheese",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"blue cheese",
+"gorgonzola"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (soft such as brie, bel paese, goat)"
+},
+{
+"id": "cream-cheese",
+"name": "Cream cheese",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"cream cheese",
+"mascarpone"
+],
+"keeps": {
+"fridge": [
+14,
+14
+]
+},
+"source": "Cream cheese"
+},
+{
+"id": "ricotta",
+"name": "Ricotta",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"ricotta",
+"cottage cheese",
+"quark"
+],
+"keeps": {
+"fridge": [
+14,
+14
+]
+},
+"source": "Ricotta"
+},
+{
+"id": "paneer",
+"name": "Paneer",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"dairy"
+],
+"aliases": [
+"paneer"
+],
+"keeps": {
+"fridge": [
+7,
+14
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Cheese (soft such as brie, bel paese, goat)"
+},
+{
+"id": "tofu",
+"name": "Tofu",
+"aisle": "produce",
+"home": "fridge",
+"flags": [
+"soy"
+],
+"aliases": [
+"tofu",
+"firm tofu",
+"silken tofu",
+"extra firm tofu"
+],
+"keeps": {
+"fridge": [
+7,
+7
+],
+"freezer": [
+150,
+150
+]
+},
+"source": "Tofu"
+},
+{
+"id": "spaghetti",
+"name": "Spaghetti",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"spaghetti",
+"bucatini",
+"linguine",
+"vermicelli"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Pasta (dry, without eggs)"
+},
+{
+"id": "pasta",
+"name": "Pasta",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"pasta",
+"penne",
+"penne rigate",
+"fusilli",
+"macaroni",
+"elbow macaroni",
+"rigatoni",
+"mostaccioli",
+"ziti",
+"fettuccine",
+"farfalle",
+"tagliatelle",
+"pasta of your choice",
+"fettucine",
+"orzo"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Pasta (dry, without eggs)"
+},
+{
+"id": "lasagna-sheets",
+"name": "Lasagna sheets",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"lasagna sheets",
+"lasagna noodles",
+"lasagne sheets",
+"lasagna"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Pasta (dry, without eggs)"
+},
+{
+"id": "tortellini",
+"name": "Tortellini",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [
+"gluten",
+"dairy"
+],
+"aliases": [
+"tortellini",
+"ravioli"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+60,
+60
+]
+},
+"source": "Fresh pasta"
+},
+{
+"id": "gnocchi",
+"name": "Gnocchi",
+"aisle": "dry",
+"home": "fridge",
+"flags": [
+"gluten"
+],
+"aliases": [
+"gnocchi"
+],
+"keeps": {
+"fridge": [
+1,
+2
+],
+"freezer": [
+60,
+60
+]
+},
+"source": "Fresh pasta"
+},
+{
+"id": "egg-noodles",
+"name": "Egg noodles",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten",
+"egg"
+],
+"aliases": [
+"egg noodles",
+"noodles",
+"yellow noodles",
+"chow mein noodles",
+"wheat noodles"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Dry egg noodles"
+},
+{
+"id": "rice-noodles",
+"name": "Rice noodles",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"rice noodles",
+"rice vermicelli"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Pasta (dry, without eggs)"
+},
+{
+"id": "ramen",
+"name": "Ramen and udon",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"ramen",
+"ramen noodles",
+"udon",
+"udon noodles",
+"instant noodles",
+"soba"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Pasta (dry, without eggs)"
+},
+{
+"id": "rice",
+"name": "Rice",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"rice",
+"white rice",
+"basmati rice",
+"basmati",
+"long grain rice",
+"jasmine rice",
+"long-grain rice",
+"cooked rice",
+"steamed rice"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Rice (white or wild)"
+},
+{
+"id": "short-rice",
+"name": "Risotto rice",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"arborio rice",
+"arborio",
+"risotto rice",
+"bomba rice",
+"short grain rice",
+"paella rice"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Rice (white or wild)"
+},
+{
+"id": "brown-rice",
+"name": "Brown rice",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"brown rice"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Rice (brown)"
+},
+{
+"id": "quinoa",
+"name": "Quinoa",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"quinoa"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Quinoa (uncooked)"
+},
+{
+"id": "bulgur",
+"name": "Bulgur",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"bulgur",
+"bulgur wheat",
+"couscous",
+"bulghur",
+"cracked wheat"
+],
+"keeps": {
+"cupboard": [
+180,
+360
+]
+},
+"source": "Bulgur"
+},
+{
+"id": "buckwheat",
+"name": "Buckwheat",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"buckwheat",
+"buckwheat groats"
+],
+"keeps": {
+"cupboard": [
+60,
+60
+],
+"freezer": [
+120,
+120
+]
+},
+"source": "Buckwheat (whole grain)"
+},
+{
+"id": "polenta",
+"name": "Polenta and cornmeal",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"polenta",
+"cornmeal",
+"corn meal",
+"grits",
+"masarepa"
+],
+"keeps": {
+"cupboard": [
+180,
+360
+]
+},
+"source": "Cornmeal (regular, degerminated)"
+},
+{
+"id": "oats",
+"name": "Oats",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"oats",
+"rolled oats",
+"oatmeal",
+"quick oats"
+],
+"keeps": {
+"cupboard": [
+360,
+360
+]
+},
+"source": "Cereal (cook before eating (oatmeal, etc.))"
+},
+{
+"id": "lentils",
+"name": "Lentils",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"lentils",
+"green lentils",
+"brown lentils",
+"puy lentils",
+"lentil"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Lentils (dried)"
+},
+{
+"id": "red-lentils",
+"name": "Red lentils",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"red lentils",
+"red lentil",
+"masoor dal"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Lentils (dried)"
+},
+{
+"id": "split-peas",
+"name": "Split peas",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"split peas",
+"split green peas"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Peas (dried split)"
+},
+{
+"id": "flour",
+"name": "Flour",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"flour",
+"all purpose flour",
+"all-purpose flour",
+"plain flour",
+"white flour",
+"wheat flour",
+"bread flour",
+"self raising flour",
+"ap flour"
+],
+"keeps": {
+"cupboard": [
+180,
+360
+]
+},
+"source": "Flour (white)"
+},
+{
+"id": "whole-flour",
+"name": "Whole wheat flour",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"whole wheat flour",
+"wholemeal flour",
+"whole grain flour",
+"wholemeal wheat flour"
+],
+"keeps": {
+"cupboard": [
+90,
+180
+]
+},
+"source": "Flour (whole wheat)"
+},
+{
+"id": "almond-flour",
+"name": "Ground almonds",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"almond flour",
+"ground almonds",
+"almond meal"
+],
+"keeps": {
+"cupboard": [
+120,
+120
+],
+"fridge": [
+240,
+240
+],
+"freezer": [
+300,
+300
+]
+},
+"source": "Almonds (no shell)"
+},
+{
+"id": "cornstarch",
+"name": "Cornstarch",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cornstarch",
+"corn starch",
+"cornflour",
+"corn flour",
+"starch",
+"potato starch"
+],
+"keeps": {
+"cupboard": [
+540,
+720
+]
+},
+"source": "Cornstarch"
+},
+{
+"id": "breadcrumbs",
+"name": "Breadcrumbs",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"breadcrumbs",
+"bread crumbs",
+"panko",
+"panko breadcrumbs",
+"crumbs"
+],
+"keeps": {
+"cupboard": [
+180,
+180
+]
+},
+"source": "Breadcrumbs (commercial)"
+},
+{
+"id": "sugar",
+"name": "Sugar",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"staple"
+],
+"aliases": [
+"sugar",
+"white sugar",
+"granulated sugar",
+"caster sugar",
+"cane sugar"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "brown-sugar",
+"name": "Brown sugar",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"brown sugar",
+"dark brown sugar",
+"light brown sugar"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "powdered-sugar",
+"name": "Powdered sugar",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"powdered sugar",
+"icing sugar",
+"confectioners sugar"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "honey",
+"name": "Honey",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"honey"
+],
+"aliases": [
+"honey"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Honey"
+},
+{
+"id": "maple-syrup",
+"name": "Maple syrup",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"maple syrup",
+"syrup",
+"golden syrup"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Syrup"
+},
+{
+"id": "baking-powder",
+"name": "Baking powder",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"baking powder",
+"cooking powder"
+],
+"keeps": {
+"cupboard": [
+180,
+540
+]
+},
+"source": "Baking powder"
+},
+{
+"id": "baking-soda",
+"name": "Baking soda",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"baking soda",
+"bicarbonate of soda"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Baking soda"
+},
+{
+"id": "yeast",
+"name": "Yeast",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"yeast",
+"dry yeast",
+"active dry yeast",
+"instant yeast"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+],
+"freezer": [
+180,
+180
+]
+},
+"source": "Yeast (packaged)"
+},
+{
+"id": "cocoa",
+"name": "Cocoa powder",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cocoa",
+"cocoa powder"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Chocolate (unsweetened and semi-sweet, solid)"
+},
+{
+"id": "chocolate",
+"name": "Chocolate",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"dairy"
+],
+"aliases": [
+"chocolate",
+"dark chocolate",
+"chocolate chips"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Chocolate (unsweetened and semi-sweet, solid)"
+},
+{
+"id": "raisins",
+"name": "Dried fruit",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"raisins",
+"raisin",
+"dried fruit",
+"prunes",
+"dried apricots",
+"dates",
+"sultanas",
+"cranberries"
+],
+"keeps": {
+"cupboard": [
+180,
+180
+]
+},
+"source": "Fruits, dried (raisins, apricots, mangoes, cranberries, etc.)"
+},
+{
+"id": "almonds",
+"name": "Almonds",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"almonds",
+"almond",
+"slivered almonds"
+],
+"keeps": {
+"cupboard": [
+120,
+120
+],
+"fridge": [
+240,
+240
+],
+"freezer": [
+300,
+300
+]
+},
+"source": "Almonds (no shell)"
+},
+{
+"id": "walnuts",
+"name": "Walnuts",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"walnuts",
+"walnut",
+"pecans",
+"pecan"
+],
+"keeps": {
+"cupboard": [
+14,
+28
+],
+"fridge": [
+270,
+360
+],
+"freezer": [
+720,
+720
+]
+},
+"source": "Walnuts (shell or no shell)"
+},
+{
+"id": "cashews",
+"name": "Cashews",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"cashews",
+"cashew",
+"cashew nuts"
+],
+"keeps": {
+"cupboard": [
+14,
+28
+],
+"fridge": [
+180,
+180
+],
+"freezer": [
+360,
+360
+]
+},
+"source": "Cashews (no shell)"
+},
+{
+"id": "peanuts",
+"name": "Peanuts",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"peanuts",
+"peanut"
+],
+"keeps": {
+"cupboard": [
+28,
+28
+],
+"fridge": [
+360,
+360
+],
+"freezer": [
+720,
+720
+]
+},
+"source": "Peanuts (no shell)"
+},
+{
+"id": "pine-nuts",
+"name": "Pine nuts",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"pine nuts"
+],
+"keeps": {
+"cupboard": [
+14,
+21
+],
+"fridge": [
+90,
+90
+],
+"freezer": [
+270,
+270
+]
+},
+"source": "Pine nuts"
+},
+{
+"id": "coconut",
+"name": "Shredded coconut",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"shredded coconut",
+"desiccated coconut",
+"coconut"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+],
+"freezer": [
+365,
+365
+]
+},
+"source": "Coconut (shredded)"
+},
+{
+"id": "sesame-seeds",
+"name": "Sesame seeds",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"sesame"
+],
+"aliases": [
+"sesame seeds",
+"sesame seed",
+"sesame"
+],
+"keeps": {
+"cupboard": [
+1825,
+1825
+]
+},
+"source": "Sesame seeds"
+},
+{
+"id": "croutons",
+"name": "Croutons",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"gluten"
+],
+"aliases": [
+"croutons"
+],
+"keeps": {
+"cupboard": [
+150,
+180
+],
+"fridge": [
+150,
+180
+],
+"freezer": [
+330,
+360
+]
+},
+"source": "Croutons"
+},
+{
+"id": "canned-tomatoes",
+"name": "Canned tomatoes",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"canned tomatoes",
+"crushed tomatoes",
+"diced tomatoes",
+"chopped tomatoes",
+"tin of tomatoes",
+"peeled tomatoes",
+"san marzano tomatoes",
+"tomato puree",
+"passata",
+"pureed tomatoes",
+"whole peeled tomatoes",
+"can tomatoes",
+"tinned tomatoes",
+"tomato passata",
+"whole tomatoes",
+"rotel"
+],
+"keeps": {
+"cupboard": [
+360,
+540
+]
+},
+"source": "Canned goods (high acid (such as juices, fruit, pickles, sauerkraut, tomato soup, and foods in vinegar-based sauce))"
+},
+{
+"id": "tomato-paste",
+"name": "Tomato paste",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"tomato paste",
+"tomato concentrate",
+"concentrated tomato paste"
+],
+"keeps": {
+"cupboard": [
+810,
+810
+],
+"freezer": [
+60,
+90
+]
+},
+"source": "Tomato paste"
+},
+{
+"id": "tomato-sauce",
+"name": "Tomato sauce",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"tomato sauce",
+"pasta sauce",
+"marinara",
+"marinara sauce",
+"spaghetti sauce",
+"red sauce",
+"pizza sauce",
+"fradiavolo sauce"
+],
+"keeps": {
+"cupboard": [
+540,
+540
+]
+},
+"source": "Spaghetti sauce (in jars)"
+},
+{
+"id": "sun-dried-tomatoes",
+"name": "Sun-dried tomatoes",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"sun dried tomatoes",
+"sun-dried tomatoes",
+"sundried tomatoes",
+"dried tomatoes"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Sun dried tomatoes (jar)"
+},
+{
+"id": "coconut-milk",
+"name": "Coconut milk",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"coconut milk",
+"coconut cream"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+],
+"freezer": [
+90,
+90
+]
+},
+"source": "Coconut milk (canned)"
+},
+{
+"id": "chickpeas",
+"name": "Chickpeas",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"chickpeas",
+"chickpea",
+"garbanzo beans",
+"garbanzos"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+]
+},
+"source": "Canned goods (low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach))"
+},
+{
+"id": "black-beans",
+"name": "Black beans",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"black beans",
+"black bean"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+]
+},
+"source": "Canned goods (low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach))"
+},
+{
+"id": "kidney-beans",
+"name": "Kidney beans",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"kidney beans",
+"red kidney beans",
+"red beans",
+"beans",
+"chili beans"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+]
+},
+"source": "Canned goods (low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach))"
+},
+{
+"id": "white-beans",
+"name": "White beans",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"white beans",
+"cannellini beans",
+"cannellini",
+"navy beans",
+"butter beans",
+"great northern beans"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+]
+},
+"source": "Canned goods (low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach))"
+},
+{
+"id": "pinto-beans",
+"name": "Pinto beans",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"pinto beans",
+"refried beans"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+]
+},
+"source": "Canned goods (low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach))"
+},
+{
+"id": "tuna",
+"name": "Canned tuna",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [
+"fish"
+],
+"aliases": [
+"tuna",
+"canned tuna"
+],
+"keeps": {
+"cupboard": [
+1095,
+1095
+]
+},
+"source": "Tuna (canned)"
+},
+{
+"id": "sardines",
+"name": "Canned sardines",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [
+"fish"
+],
+"aliases": [
+"sardines",
+"sardine"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Seafood (canned)"
+},
+{
+"id": "anchovies",
+"name": "Anchovies",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [
+"fish"
+],
+"aliases": [
+"anchovies",
+"anchovy",
+"anchovy fillets",
+"anchovy paste"
+],
+"keeps": {
+"cupboard": [
+1825,
+1825
+],
+"freezer": [
+60,
+60
+]
+},
+"source": "Anchovies (canned)"
+},
+{
+"id": "broth",
+"name": "Broth or stock",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"broth",
+"stock",
+"chicken broth",
+"chicken stock",
+"beef broth",
+"beef stock",
+"vegetable broth",
+"vegetable stock",
+"bouillon",
+"bouillon cube",
+"bouillon cubes",
+"stock cube",
+"stock cubes",
+"chicken bouillon",
+"fish stock",
+"beef bouillon",
+"chicken bouillon cube",
+"vegetable bouillon",
+"stock cubes",
+"consommé",
+"better than bulion"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Soup mixes (dry bouillon)"
+},
+{
+"id": "olives",
+"name": "Olives",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"olives",
+"olive",
+"green olives",
+"black olives",
+"kalamata olives"
+],
+"keeps": {
+"cupboard": [
+360,
+540
+]
+},
+"source": "Olives (black and green)"
+},
+{
+"id": "capers",
+"name": "Capers",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"capers"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Pickles"
+},
+{
+"id": "pickles",
+"name": "Pickles",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"pickles",
+"pickle",
+"gherkins",
+"pickled cucumbers",
+"relish",
+"dill pickles",
+"gerkins"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Pickles"
+},
+{
+"id": "canned-soup",
+"name": "Canned soup",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cream of mushroom soup",
+"cream of chicken soup",
+"condensed soup",
+"tomato soup",
+"mushroom soup"
+],
+"keeps": {
+"cupboard": [
+730,
+1825
+]
+},
+"source": "Canned goods (low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach))"
+},
+{
+"id": "condensed-milk",
+"name": "Condensed milk",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [
+"dairy"
+],
+"aliases": [
+"condensed milk",
+"evaporated milk",
+"sweetened condensed milk"
+],
+"keeps": {
+"cupboard": [
+360,
+360
+]
+},
+"source": "Milk (canned evaporated or condensed)"
+},
+{
+"id": "peanut-butter",
+"name": "Peanut butter",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [
+"nut"
+],
+"aliases": [
+"peanut butter"
+],
+"keeps": {
+"cupboard": [
+180,
+720
+]
+},
+"source": "Peanut butter (commercial)"
+},
+{
+"id": "jam",
+"name": "Jam",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"jam",
+"jelly",
+"apple sauce",
+"applesauce",
+"lingonberry jam"
+],
+"keeps": {
+"cupboard": [
+180,
+540
+]
+},
+"source": "Jams, jellies, and preserves"
+},
+{
+"id": "sauerkraut",
+"name": "Sauerkraut",
+"aisle": "cans",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"sauerkraut"
+],
+"keeps": {
+"cupboard": [
+360,
+540
+]
+},
+"source": "Canned goods (high acid (such as juices, fruit, pickles, sauerkraut, tomato soup, and foods in vinegar-based sauce))"
+},
+{
+"id": "soy-sauce",
+"name": "Soy sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"soy",
+"gluten"
+],
+"aliases": [
+"soy sauce",
+"light soy sauce",
+"dark soy sauce",
+"tamari",
+"soya sauce"
+],
+"keeps": {
+"cupboard": [
+1095,
+1095
+]
+},
+"source": "Soy sauce or teriyaki sauce"
+},
+{
+"id": "fish-sauce",
+"name": "Fish sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"fish"
+],
+"aliases": [
+"fish sauce"
+],
+"keeps": {
+"cupboard": [
+1095,
+1095
+]
+},
+"source": "Soy sauce or teriyaki sauce"
+},
+{
+"id": "oyster-sauce",
+"name": "Oyster sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"shellfish"
+],
+"aliases": [
+"oyster sauce"
+],
+"keeps": {
+"cupboard": [
+540,
+720
+]
+},
+"source": "Oyster sauce"
+},
+{
+"id": "hoisin",
+"name": "Hoisin sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"soy"
+],
+"aliases": [
+"hoisin",
+"hoisin sauce"
+],
+"keeps": {
+"cupboard": [
+540,
+720
+]
+},
+"source": "Hoisin sauce"
+},
+{
+"id": "teriyaki",
+"name": "Teriyaki sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"soy",
+"gluten"
+],
+"aliases": [
+"teriyaki sauce",
+"teriyaki"
+],
+"keeps": {
+"cupboard": [
+1095,
+1095
+]
+},
+"source": "Soy sauce or teriyaki sauce"
+},
+{
+"id": "miso",
+"name": "Miso",
+"aisle": "sauces",
+"home": "fridge",
+"flags": [
+"soy"
+],
+"aliases": [
+"miso",
+"miso paste",
+"white miso"
+],
+"keeps": {
+"fridge": [
+365,
+365
+]
+},
+"source": "Miso"
+},
+{
+"id": "bean-paste",
+"name": "Chili bean paste",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"soy"
+],
+"aliases": [
+"doubanjiang",
+"chili bean paste",
+"black bean sauce",
+"fermented black beans",
+"sweet bean paste",
+"bean paste",
+"dou chi"
+],
+"keeps": {
+"cupboard": [
+540,
+720
+]
+},
+"source": "Black bean sauce"
+},
+{
+"id": "curry-paste",
+"name": "Curry paste",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"curry paste",
+"red curry paste",
+"panang curry paste"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Thai red curry paste"
+},
+{
+"id": "tahini",
+"name": "Tahini",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"sesame"
+],
+"aliases": [
+"tahini"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Tahini"
+},
+{
+"id": "worcestershire",
+"name": "Worcestershire sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"fish"
+],
+"aliases": [
+"worcestershire sauce",
+"worcestershire",
+"worcester sauce"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Worcestershire sauce"
+},
+{
+"id": "hot-sauce",
+"name": "Hot sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"hot sauce",
+"sriracha",
+"tabasco",
+"tabasco sauce",
+"redhot",
+"chili sauce",
+"sambal oelek",
+"spicy sauce",
+"sriacha"
+],
+"keeps": {
+"cupboard": [
+180,
+180
+]
+},
+"source": "Hot sauce"
+},
+{
+"id": "ketchup",
+"name": "Ketchup",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"ketchup"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Ketchup, cocktail, or chili sauce"
+},
+{
+"id": "mustard",
+"name": "Mustard",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"mustard",
+"dijon mustard",
+"dijon",
+"yellow mustard",
+"wholegrain mustard",
+"whole grain mustard"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Mustard"
+},
+{
+"id": "mayonnaise",
+"name": "Mayonnaise",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"egg"
+],
+"aliases": [
+"mayonnaise",
+"mayo",
+"mayonnese",
+"aioli",
+"kewpie mayonnaise"
+],
+"keeps": {
+"cupboard": [
+90,
+180
+]
+},
+"source": "Mayonnaise (commercial)"
+},
+{
+"id": "pesto",
+"name": "Pesto",
+"aisle": "sauces",
+"home": "fridge",
+"flags": [
+"dairy",
+"nut"
+],
+"aliases": [
+"pesto"
+],
+"keeps": {
+"fridge": [
+180,
+180
+],
+"freezer": [
+30,
+30
+]
+},
+"source": "Pesto (jarred)"
+},
+{
+"id": "salsa",
+"name": "Salsa",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"salsa",
+"taco sauce",
+"enchilada sauce"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Salsa (picante and taco sauces)"
+},
+{
+"id": "horseradish",
+"name": "Horseradish",
+"aisle": "sauces",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"horseradish"
+],
+"keeps": {
+"fridge": [
+360,
+360
+]
+},
+"source": "Horseradish (in jar)"
+},
+{
+"id": "bbq-sauce",
+"name": "Barbecue sauce",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"barbecue sauce",
+"bbq sauce",
+"okonomiyaki sauce",
+"tonkatsu sauce"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Barbecue sauce (bottled)"
+},
+{
+"id": "olive-oil",
+"name": "Olive oil",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"staple"
+],
+"aliases": [
+"olive oil",
+"extra virgin olive oil",
+"extra-virgin olive oil",
+"evoo"
+],
+"keeps": {
+"cupboard": [
+180,
+360
+]
+},
+"source": "Oils (olive or vegetable)"
+},
+{
+"id": "oil",
+"name": "Cooking oil",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"staple"
+],
+"aliases": [
+"oil",
+"vegetable oil",
+"sunflower oil",
+"canola oil",
+"cooking oil",
+"neutral oil",
+"rapeseed oil",
+"peanut oil",
+"frying oil",
+"oil for frying"
+],
+"keeps": {
+"cupboard": [
+180,
+360
+]
+},
+"source": "Oils (olive or vegetable)"
+},
+{
+"id": "coconut-oil",
+"name": "Coconut oil",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"coconut oil"
+],
+"keeps": {
+"cupboard": [
+1095,
+1095
+]
+},
+"source": "Coconut oil"
+},
+{
+"id": "sesame-oil",
+"name": "Sesame oil",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [
+"sesame"
+],
+"aliases": [
+"sesame oil"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Sesame oil"
+},
+{
+"id": "lard",
+"name": "Lard",
+"aisle": "dairy",
+"home": "cupboard",
+"flags": [
+"meat",
+"pork"
+],
+"aliases": [
+"lard",
+"bacon grease",
+"bacon fat",
+"duck fat"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Shortening (solid)"
+},
+{
+"id": "margarine",
+"name": "Margarine",
+"aisle": "dairy",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"margarine"
+],
+"keeps": {
+"fridge": [
+180,
+180
+],
+"freezer": [
+360,
+360
+]
+},
+"source": "Margarine"
+},
+{
+"id": "vinegar",
+"name": "Vinegar",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"vinegar",
+"white vinegar",
+"apple cider vinegar",
+"rice vinegar",
+"red wine vinegar",
+"white wine vinegar",
+"cider vinegar",
+"wine vinegar",
+"rice wine vinegar"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Vinegar"
+},
+{
+"id": "balsamic",
+"name": "Balsamic vinegar",
+"aisle": "sauces",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"balsamic vinegar",
+"balsamic"
+],
+"keeps": {
+"cupboard": [
+1095,
+1825
+]
+},
+"source": "Balsamic vinegar"
+},
+{
+"id": "white-wine",
+"name": "White wine",
+"aisle": "other",
+"home": "cupboard",
+"flags": [
+"alcohol"
+],
+"aliases": [
+"white wine",
+"dry white wine",
+"wine",
+"cooking wine",
+"white whine"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "White wine"
+},
+{
+"id": "red-wine",
+"name": "Red wine",
+"aisle": "other",
+"home": "cupboard",
+"flags": [
+"alcohol"
+],
+"aliases": [
+"red wine",
+"dry red wine"
+],
+"keeps": {
+"cupboard": [
+1095,
+1825
+]
+},
+"source": "Red wine"
+},
+{
+"id": "rice-wine",
+"name": "Rice wine",
+"aisle": "other",
+"home": "cupboard",
+"flags": [
+"alcohol"
+],
+"aliases": [
+"rice wine",
+"shaoxing wine",
+"shaoxing",
+"sake",
+"mirin",
+"chinese cooking wine",
+"sherry"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "White wine"
+},
+{
+"id": "beer",
+"name": "Beer",
+"aisle": "other",
+"home": "cupboard",
+"flags": [
+"alcohol",
+"gluten"
+],
+"aliases": [
+"beer",
+"stout",
+"ale",
+"lager",
+"brown beer"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "brandy",
+"name": "Brandy",
+"aisle": "other",
+"home": "cupboard",
+"flags": [
+"alcohol"
+],
+"aliases": [
+"brandy",
+"cognac",
+"rum",
+"vodka"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "salt",
+"name": "Salt",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [
+"staple"
+],
+"aliases": [
+"salt",
+"sea salt",
+"kosher salt",
+"table salt",
+"pinch of salt",
+"salt and pepper",
+"salt & pepper",
+"salt pepper"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "pepper",
+"name": "Black pepper",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [
+"staple"
+],
+"aliases": [
+"pepper",
+"black pepper",
+"ground pepper",
+"white pepper",
+"peppercorns",
+"ground black pepper",
+"black peppercorns",
+"freshly ground black pepper",
+"peppercorn"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Black pepper (ground, dried, commercially bottled or purchased in bulk)"
+},
+{
+"id": "paprika",
+"name": "Paprika",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"paprika",
+"smoked paprika",
+"sweet paprika",
+"paprika powder",
+"hungarian paprika"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "chili-powder",
+"name": "Chili powder",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"chili powder",
+"chilli powder",
+"cayenne",
+"cayenne pepper",
+"red chili powder",
+"red pepper powder"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Chili powder"
+},
+{
+"id": "chili-flakes",
+"name": "Chili flakes",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"chili flakes",
+"chilli flakes",
+"red pepper flakes",
+"crushed red pepper",
+"red chili flakes",
+"dried chili",
+"dried chilies",
+"dried chillies",
+"dried chili peppers",
+"red paper flakes"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "cumin",
+"name": "Cumin",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cumin",
+"ground cumin",
+"cumin seeds",
+"cumin powder"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Cumin (ground, dried, commercially bottled or purchased in bulk, opened or unopened)"
+},
+{
+"id": "coriander-seed",
+"name": "Ground coriander",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"coriander powder",
+"ground coriander",
+"coriander seeds",
+"coriander",
+"coriander seed"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "turmeric",
+"name": "Turmeric",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"turmeric",
+"ground turmeric",
+"tumeric",
+"turmeric powder",
+"curcuma"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "garam-masala",
+"name": "Garam masala",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"garam masala"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Garam masala"
+},
+{
+"id": "curry-powder",
+"name": "Curry powder",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"curry powder",
+"curry"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Seasoning blends"
+},
+{
+"id": "cinnamon",
+"name": "Cinnamon",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cinnamon",
+"ground cinnamon",
+"cinnamon stick",
+"cinnamon sticks",
+"cinnamon powder",
+"cassia bark",
+"cinnamom"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Cinnamon (ground, dried, commercially bottled or purchased in bulk)"
+},
+{
+"id": "nutmeg",
+"name": "Nutmeg",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"nutmeg",
+"ground nutmeg",
+"mace",
+"nuez moscada"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Nutmeg (ground, dried, commercially bottled or purchased in bulk)"
+},
+{
+"id": "cloves",
+"name": "Cloves",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cloves",
+"ground cloves",
+"whole cloves",
+"clove"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Spice/spices (whole)"
+},
+{
+"id": "cardamom",
+"name": "Cardamom",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cardamom",
+"cardamom pods",
+"green cardamom",
+"cardamom seeds"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "star-anise",
+"name": "Star anise",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"star anise",
+"anise"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Spice/spices (whole)"
+},
+{
+"id": "allspice",
+"name": "Allspice",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"allspice"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "ground-ginger",
+"name": "Ground ginger",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"ground ginger",
+"ginger powder",
+"powdered ginger"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "garlic-powder",
+"name": "Garlic powder",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"garlic powder",
+"granulated garlic"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Garlic powder (dried, commercially bottled or purchased in bulk)"
+},
+{
+"id": "onion-powder",
+"name": "Onion powder",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"onion powder"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Onion powder (dried, commercially bottled or purchased in bulk)"
+},
+{
+"id": "oregano",
+"name": "Oregano",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"oregano",
+"dried oregano",
+"origan",
+"marjoram"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Herbs (dried)"
+},
+{
+"id": "bay-leaves",
+"name": "Bay leaves",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"bay leaf",
+"bay leaves",
+"bayleaf",
+"bayleaves"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Herbs (dried)"
+},
+{
+"id": "dried-herbs",
+"name": "Dried herbs",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"italian seasoning",
+"mixed herbs",
+"herbes de provence",
+"herbs",
+"italian herbs",
+"dried thyme",
+"dried basil",
+"dried parsley",
+"dried dill",
+"dried rosemary",
+"herbs de provence",
+"savoury",
+"caraway"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Herbs (dried)"
+},
+{
+"id": "spice-mix",
+"name": "Seasoning mix",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"cajun seasoning",
+"creole seasoning",
+"adobo",
+"taco seasoning",
+"fajita seasoning",
+"zaatar",
+"za'atar",
+"seasoning",
+"spices",
+"seasonings",
+"mixed spice",
+"sazón",
+"sazon",
+"shawarma spice",
+"old bay"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Seasoning blends"
+},
+{
+"id": "fenugreek",
+"name": "Fenugreek",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"fenugreek",
+"kasuri methi"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Herbs (dried)"
+},
+{
+"id": "sichuan-pepper",
+"name": "Sichuan pepper",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"sichuan pepper",
+"sichuan peppercorns",
+"sichuan peppercorn"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Spice/spices (whole)"
+},
+{
+"id": "saffron",
+"name": "Saffron",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"saffron",
+"saffron threads"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Spice/spices (whole)"
+},
+{
+"id": "sumac",
+"name": "Sumac",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"sumac"
+],
+"keeps": {
+"cupboard": [
+730,
+1095
+]
+},
+"source": "Spice/spices (ground)"
+},
+{
+"id": "fennel-seed",
+"name": "Fennel seeds",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"fennel seeds",
+"fennel seed"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Spice/spices (whole)"
+},
+{
+"id": "mustard-seed",
+"name": "Mustard seeds",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"mustard seeds",
+"mustard powder",
+"mustard seed"
+],
+"keeps": {
+"cupboard": [
+1095,
+1460
+]
+},
+"source": "Spice/spices (whole)"
+},
+{
+"id": "vanilla",
+"name": "Vanilla",
+"aisle": "spices",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"vanilla",
+"vanilla extract",
+"vanilla sugar",
+"vanilla essence",
+"vanilla pod"
+],
+"keeps": {
+"cupboard": [
+730,
+730
+]
+},
+"source": "Pure vanilla extract"
+},
+{
+"id": "frozen-peas",
+"name": "Frozen peas",
+"aisle": "frozen",
+"home": "freezer",
+"flags": [],
+"aliases": [
+"peas",
+"frozen peas",
+"green peas",
+"garden peas",
+"petit pois"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+300,
+540
+]
+},
+"source": "Vegetables"
+},
+{
+"id": "frozen-corn",
+"name": "Frozen corn",
+"aisle": "frozen",
+"home": "freezer",
+"flags": [],
+"aliases": [
+"frozen corn"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+300,
+540
+]
+},
+"source": "Vegetables"
+},
+{
+"id": "frozen-veg",
+"name": "Mixed frozen vegetables",
+"aisle": "frozen",
+"home": "freezer",
+"flags": [],
+"aliases": [
+"frozen vegetables",
+"mixed vegetables",
+"frozen mixed vegetables",
+"vegetables"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+300,
+540
+]
+},
+"source": "Vegetables"
+},
+{
+"id": "fries",
+"name": "Frozen potatoes",
+"aisle": "frozen",
+"home": "freezer",
+"flags": [],
+"aliases": [
+"fries",
+"hash browns",
+"hashbrowns",
+"tater tots"
+],
+"keeps": {
+"freezer": [
+360,
+360
+]
+},
+"source": "Frozen potato products (fries, hashbrowns, tater tots)"
+},
+{
+"id": "seaweed",
+"name": "Seaweed",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [],
+"aliases": [
+"nori",
+"seaweed",
+"kombu",
+"wakame"
+],
+"keeps": {
+"cupboard": [
+365,
+730
+]
+},
+"source": "Mushrooms (dried)"
+},
+{
+"id": "dashi",
+"name": "Dashi",
+"aisle": "dry",
+"home": "cupboard",
+"flags": [
+"fish"
+],
+"aliases": [
+"dashi",
+"bonito flakes",
+"katsuobushi"
+],
+"keeps": {
+"cupboard": [
+365,
+365
+]
+},
+"source": "Soup mixes (dry bouillon)"
+},
+{
+"id": "water",
+"name": "Water",
+"aisle": "other",
+"home": "cupboard",
+"flags": [
+"staple"
+],
+"aliases": [
+"water",
+"hot water",
+"warm water",
+"cold water",
+"boiling water",
+"ice",
+"ice cubes",
+"ice water",
+"pasta water",
+"starchy pasta water",
+"lukewarm water",
+"cooking spray"
+],
+"keeps": {},
+"source": null
+},
+{
+"id": "leftovers",
+"name": "Leftovers",
+"aisle": "other",
+"home": "fridge",
+"flags": [],
+"aliases": [
+"leftovers",
+"leftover"
+],
+"keeps": {
+"fridge": [
+3,
+4
+],
+"freezer": [
+60,
+90
+]
+},
+"source": "Leftovers (with meat, fish, poultry, or egg)"
+}
+]

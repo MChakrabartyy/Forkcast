@@ -1,6 +1,12 @@
 node_modules/
-dist/
+.next/
+.data/
 .vercel/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+.env*
 *.local
 .DS_Store
 CLAUDE-FABLE-5.md
