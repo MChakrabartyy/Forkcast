@@ -37,7 +37,7 @@ function Uses({ result, today }: { result: Match; today: Day }) {
 const speeds = [['any', 'Any time'], ['20', '20 min'], ['30', '30 min'], ['45', '45 min']] as const;
 
 export function Tonight() {
-  const { today, pantry, plan, recipes, preferences } = useKitchen();
+  const { today, pantry, plan, recipes, preferences, cooked } = useKitchen();
   const [speed, setSpeed] = useState<(typeof speeds)[number][0]>('any');
   const [skipped, setSkipped] = useState<string[]>([]);
   const ranked = useRanked(speed === 'any' ? preferences.maxMinutes : Number(speed));
@@ -48,6 +48,10 @@ export function Tonight() {
   const showPlan = planned && plannedRecipe && speed === 'any' && !skipped.includes(plannedRecipe.id);
   const pick = showPlan ? match(plannedRecipe, pantry, today) : options[0];
   const others = options.filter(result => result.recipe.id !== pick?.recipe.id).slice(0, 4);
+  // A dinner counts whether or not it was planned. A cake doesn't.
+  const done = cooked.filter(meal => meal.day === today).map(meal => book.get(meal.recipeId)).find(recipe => recipe && !['breakfast', 'side', 'sweet'].includes(recipe.course));
+  const tomorrow = book.get(plan.find(meal => meal.day === addDays(today, 1))?.recipeId ?? '');
+  const next = tomorrow ? match(tomorrow, pantry, today) : ranked.find(result => result.recipe.id !== done?.id);
   const soon = pantry.filter(item => item.useBy && daysBetween(today, item.useBy) <= 2);
 
   return <>
@@ -56,10 +60,12 @@ export function Tonight() {
       <A className="icon-button" href="/app/settings" aria-label="Settings"><Icon name="settings" /></A>
     </header>
 
-    {planned?.cooked && plannedRecipe ? <section className="blank-note">
-      <h1>Dinner’s done.</h1><p>You made {plannedRecipe.title.toLowerCase()} tonight.</p>
-      <A className="button" href="/app/week">See tomorrow</A>
-    </section> : <>
+    {done ? <section className="blank-note">
+      <h1>Dinner’s done.</h1><p>You made {done.title} tonight.</p>
+    </section> : null}
+    {done && next && <section className="section"><h2>{plan.some(meal => meal.day === addDays(today, 1)) ? 'Tomorrow' : 'An idea for tomorrow'}</h2><ul className="list"><RecipeRow result={next} today={today} /></ul></section>}
+    {done && soon.length > 0 && <section className="section"><h2>Still to use up</h2><ul className="list">{soon.map(item => <li key={item.id}><A className="item" href="/app/kitchen"><UseByDot useBy={item.useBy} today={today} /><span className="grow"><span className="name">{item.name}</span></span><span className="side">{dayLabel(item.useBy!, today)}</span></A></li>)}</ul></section>}
+    {!done && <>
       <Chips label="How long you have" options={speeds} value={speed} onChange={value => { setSpeed(value); setSkipped([]); }} />
       {pick ? <article className="pick">
         {photoOf(pick.recipe) && <A href={`/app/recipes/${pick.recipe.id}`} tabIndex={-1} aria-hidden="true"><img className="photo" src={photoOf(pick.recipe)!} alt="" /></A>}

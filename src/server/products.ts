@@ -1,6 +1,7 @@
 import { findIngredient } from '../domain/catalogue.ts';
 import type { Database } from './db.ts';
 import { ApiError } from './errors.ts';
+import { siteUrl } from './site.ts';
 
 export interface Product {
   barcode: string;
@@ -47,7 +48,7 @@ export async function lookUp(db: Database, barcode: string): Promise<Product> {
   let response: Response;
   try {
     response = await fetch(`https://world.openfoodfacts.org/api/v2/product/${barcode}?fields=${fields}`, {
-      headers: { Accept: 'application/json', 'User-Agent': 'Rusk/2.0 (https://rusk-kitchen.vercel.app)' }, signal: AbortSignal.timeout(6000),
+      headers: { Accept: 'application/json', 'User-Agent': `Rusk/2.0 (${siteUrl})` }, signal: AbortSignal.timeout(6000),
     });
   } catch {
     throw new ApiError(503, 'catalogue_down', 'Open Food Facts isn’t answering. Type the food in instead.');

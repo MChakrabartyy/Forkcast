@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/recipes', '/recipes/carbonara', '/keeps', '/developers', '/install', '/about', '/app']) {
+for (const path of ['/', '/how', '/recipes', '/recipes/carbonara', '/keeps', '/developers', '/install', '/about', '/app']) {
   for (const width of [360, 1280]) {
     test(`${path} fits at ${width}px without errors`, async ({ page }) => {
       const errors: string[] = [];

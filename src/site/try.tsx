@@ -2,16 +2,16 @@
 import { useState } from 'react';
 import { toDay } from '@/domain/dates';
 
-interface Suggestion { recipe: { id: string; title: string; minutes: number | null }; reason: string }
+interface Answer { suggestions: { recipe: { id: string; title: string; minutes: number | null }; reason: string }[]; unknown: string[] }
 
 /** The same ranking the app uses, run on whatever the visitor types. */
-export function TryIt() {
-  const [text, setText] = useState('spinach, eggs, half a block of feta');
-  const [answer, setAnswer] = useState<{ suggestions: Suggestion[]; unknown: string[] } | null>(null);
+export function TryIt({ start, first }: { start: string; first: Answer }) {
+  const [text, setText] = useState(start);
+  const [answer, setAnswer] = useState(first);
   const [state, setState] = useState<'ready' | 'busy' | 'failed'>('ready');
   const foods = text.split(/[,\n]/).map(name => name.trim().slice(0, 80)).filter(Boolean).slice(0, 20);
-  return <div className="stack">
-    <form className="stack" onSubmit={async event => {
+  return <div className="try">
+    <form onSubmit={async event => {
       event.preventDefault();
       setState('busy');
       try {
@@ -24,15 +24,16 @@ export function TryIt() {
         setState('ready');
       } catch { setState('failed'); }
     }}>
-      <label className="label">What needs eating?<input className="field" value={text} onChange={event => setText(event.target.value)} maxLength={400} /></label>
-      <button className="button" disabled={state === 'busy' || !foods.length}>{state === 'busy' ? 'Looking…' : 'Find a dinner'}</button>
+      <label className="label" htmlFor="foods">What needs eating?</label>
+      <div className="add-bar"><input id="foods" className="field" value={text} onChange={event => setText(event.target.value)} maxLength={400} autoComplete="off" />
+        <button className="button" disabled={state === 'busy' || !foods.length}>{state === 'busy' ? 'Looking…' : 'Find a dinner'}</button></div>
     </form>
     <div aria-live="polite">
       {state === 'failed' && <p className="over-text">That didn’t go through. Try again.</p>}
-      {answer && <><ul className="list">{answer.suggestions.map(({ recipe, reason }) => <li key={recipe.id}><a className="item" href={`/recipes/${recipe.id}`}>
+      <ul className="list">{answer.suggestions.map(({ recipe, reason }) => <li key={recipe.id}><a className="item" href={`/recipes/${recipe.id}`}>
         <span className="grow"><span className="name">{recipe.title}</span><span className="soft small">{reason}</span></span>{recipe.minutes && <span className="side">{recipe.minutes} min</span>}
       </a></li>)}</ul>
-      {answer.unknown.length > 0 && <p className="soft small" style={{ marginTop: 8 }}>Rusk doesn’t know {answer.unknown.join(', ')} yet.</p>}</>}
+      {answer.unknown.length > 0 && <p className="soft small" style={{ marginTop: 8 }}>Rusk doesn’t know {answer.unknown.join(', ')} yet.</p>}
     </div>
   </div>;
 }

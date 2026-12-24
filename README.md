@@ -10,6 +10,8 @@ It began as a prototype called Forkcast. That code is in this repository's histo
   <img src="public/screens/cook.webp" width="240" alt="Cook mode with a running timer">
 </p>
 
+On 1,000 simulated kitchens, a week planned by Rusk cooked 87% of the food that was due that week in time. Picking whatever used the most food, without looking at dates, managed 62%. `npm run measure` repeats it, and `scripts/measure.ts` says what it assumes.
+
 The colors are day dots. Restaurant kitchens put a colored sticker on stored food, one color for each weekday, so anyone can see what to use first.
 
 ## Run it
@@ -26,6 +28,7 @@ npm run dev
 | `npm test` | Checks the ranking, planning and storage rules, and the kitchen on an embedded Postgres |
 | `npm run build && npm run test:e2e` | Walks through the app and website in Chromium |
 | `npm run typecheck` | Checks types |
+| `npm run measure` | Repeats the simulation above, in about a minute |
 | `npm run db:migrate` | Applies `db/migrations` to `DATABASE_URL` |
 | `npm run import:recipes -- <folder>` | Rebuilds the recipes from a checkout of Public Domain Recipes |
 
@@ -46,7 +49,7 @@ Any host that runs Next.js and Postgres will do. On Vercel, add a Postgres datab
 ## Known limits
 
 - Use-by days are estimates from the short end of each storage range.
-- 24 of the 209 recipes have an ingredient line Rusk can't read. They never show up for anyone who has set a diet or something to avoid.
+- 25 of the 209 recipes have an ingredient line Rusk can't read. They never show up for anyone who has set a diet or something to avoid.
 - Rusk knows whether you have a food, not how much. Half an onion counts as onions.
 - It doesn't send notifications. The calendar link can remind you instead.
 

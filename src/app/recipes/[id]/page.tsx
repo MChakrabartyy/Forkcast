@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { recipes, recipesById } from '@/server/book';
+import { siteUrl } from '@/server/site';
 import { Site } from '@/site/shell';
 
 interface Props { params: Promise<{ id: string }> }
@@ -18,7 +19,7 @@ export default async function Page({ params }: Props) {
   if (!recipe) notFound();
   const data = {
     '@context': 'https://schema.org', '@type': 'Recipe', name: recipe.title, description: recipe.note,
-    ...(recipe.author && { author: { '@type': 'Person', name: recipe.author } }), ...(recipe.photo && { image: `https://rusk-kitchen.vercel.app/photos/${recipe.id}.webp` }),
+    ...(recipe.author && { author: { '@type': 'Person', name: recipe.author } }), ...(recipe.photo && { image: `${siteUrl}/photos/${recipe.id}.webp` }),
     ...(recipe.minutes && { totalTime: `PT${recipe.minutes}M` }), ...(recipe.serves && { recipeYield: String(recipe.serves) }), ...(recipe.cuisine && { recipeCuisine: recipe.cuisine }),
     recipeIngredient: recipe.lines.map(line => line.raw), recipeInstructions: recipe.steps.map(text => ({ '@type': 'HowToStep', text })), license: 'https://unlicense.org',
   };

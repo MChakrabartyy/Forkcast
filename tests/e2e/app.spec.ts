@@ -24,6 +24,8 @@ test('from an empty fridge to a cooked dinner', async ({ page }) => {
   await page.getByRole('button', { name: 'Done cooking' }).click();
   await page.getByRole('group', { name: 'Leftover portions' }).getByRole('button', { name: 'More' }).click();
   await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.getByRole('heading', { name: 'Dinner’s done.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'An idea for tomorrow' })).toBeVisible();
   await tab(page, 'Kitchen');
   await expect(page.getByText('1 portion')).toBeVisible();
   await expect(page.getByText(/In the last 30 days you ate/)).toBeVisible();

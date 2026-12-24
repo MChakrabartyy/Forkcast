@@ -37,12 +37,22 @@ function readUnit(text: string): { unit: Unit; factor: number; length: number } 
   return hit ? { unit: hit[1], factor: hit[2], length: word[0].length } : null;
 }
 
+const rawChicken = ['chicken-breast', 'chicken-thighs', 'whole-chicken'];
+
+function readItem(raw: string): string | null {
+  // "zucchini or bok choy" is zucchini, unless the first half names nothing we know.
+  const item = (findIngredient(raw.split(/\s+or\s+/i)[0]!) ?? findIngredient(raw))?.id ?? null;
+  // A recipe that starts from cooked chicken never cooks it through, so raw chicken can't stand in.
+  return item && rawChicken.includes(item) && /\b(pre-?)?cooked\b/i.test(raw) ? 'cooked-chicken' : item;
+}
+
 /** Reads one recipe or shopping line such as "400g (15 oz) potatoes, peeled". */
 export function parseLine(input: string): Line {
   const raw = input.replace(/\s+/g, ' ').trim();
-  // "zucchini or bok choy" is zucchini, unless the first half names nothing we know.
-  const item = (findIngredient(raw.split(/\s+or\s+/i)[0]!) ?? findIngredient(raw))?.id ?? null;
-  const optional = /\boptional(ly)?\b|to taste|for garnish|if (you )?(want|like|desired)/i.test(raw);
+  // "Any toppings you like, e.g. chicken" asks for nothing in particular.
+  const open = /^\W*(any|whatever|other|really whatever)\b.*\b(you (want|like)|of (your )?choice)\b/i.test(raw);
+  const item = open ? null : readItem(raw);
+  const optional = open || /\boptional(ly)?\b|to taste|for garnish|(?<!decide )if (you )?(want|like|desired)/i.test(raw);
   const amount = raw.match(leading);
   if (!amount) return { raw, rest: raw, qty: null, unit: null, item, optional };
   const value = toNumber(amount[2] ?? amount[1]!);
