@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Rusk",
+    "slug": "forkcast",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/rusk-icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F8F5EA",
+    "scheme": "forkcast",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/018ae59e-fadb-4cab-b3d3-b3488f2d34f4"
+    },
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "web": {
+      "bundler": "metro"
+    },
+    "ios": {
+      "bundleIdentifier": "com.manishachakraborty.forkcast",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.manishachakraborty.forkcast"
+    },
+    "plugins": [
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "018ae59e-fadb-4cab-b3d3-b3488f2d34f4"
+      }
+    },
+    "owner": "mchakraborty"
+  }
+}

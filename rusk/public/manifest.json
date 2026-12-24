@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Rusk",
+  "short_name": "Rusk",
+  "description": "Barcode pantry tracking, dinner planning, and a shared grocery list.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F5EA",
+  "theme_color": "#F8F5EA",
+  "icons": [
+    { "src": "/forkcast-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/forkcast-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

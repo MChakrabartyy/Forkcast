@@ -1,5 +1,13 @@
 # Forkcast
 
+## Rusk
+
+Rusk is the current installable app. It reads product barcodes, saves ingredients to a pantry, and turns three dinners into one grocery list.
+
+[Open Rusk](https://rusk-kitchen.vercel.app/) · [Source and setup](rusk/README.md) · [Try a live barcode lookup](https://rusk-kitchen.vercel.app/api/product?code=0076808280081)
+
+## Original Forkcast prototype
+
 **Dinner, decided.** Forkcast looks at your calendar, what's actually in your fridge, your health data, and your budget — and tells you what to make tonight, and why, instead of you bouncing between five apps that don't talk to each other.
 
 **Live:** https://forkcast-manishas-projects-80cd5577.vercel.app — open in Safari on iPhone → Share → Add to Home Screen, it installs like a real app, no App Store needed.
