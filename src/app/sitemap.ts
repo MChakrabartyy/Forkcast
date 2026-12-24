@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { recipes } from '@/server/book';
+import { siteUrl } from '@/server/site';
 
-const site = process.env.SITE_URL ?? 'https://rusk-kitchen.vercel.app';
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['', '/recipes', '/keeps', '/developers', '/install', '/about', ...recipes.map(recipe => `/recipes/${recipe.id}`)].map(path => ({ url: site + path }));
+  return ['', '/how', '/recipes', '/keeps', '/developers', '/install', '/about', ...recipes.map(recipe => `/recipes/${recipe.id}`)].map(path => ({ url: siteUrl + path }));
 }

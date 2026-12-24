@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { endpoints } from '@/server/reference';
+import { siteUrl } from '@/server/site';
 import { Site } from '@/site/shell';
 
 export const metadata: Metadata = { title: 'API', description: 'A free API for dinner suggestions, recipes and food storage times.', alternates: { canonical: '/developers' } };
@@ -11,11 +12,11 @@ export default function Page() {
     <h1 className="page-title">API</h1>
     <p className="lead">Everything the app does goes through these endpoints, and you can use them too. They start with <code>/api/v1</code> and speak JSON. <a href="/api/v1/openapi.json">OpenAPI file</a></p>
     <section className="section"><h2>Without a key</h2><p>Send some foods, get dinners back.</p>
-      <pre tabIndex={0}><code>{`curl https://rusk-kitchen.vercel.app/api/v1/suggestions \\
+      <pre tabIndex={0}><code>{`curl ${siteUrl}/api/v1/suggestions \\
   -H 'Content-Type: application/json' \\
   -d '{"foods": [{"name": "spinach"}, {"name": "eggs"}], "limit": 3}'`}</code></pre>{table(true)}</section>
     <section className="section"><h2>With a key</h2><p>Make an API key in the app, under Settings. It opens one kitchen, so treat it like a password. Send it as a bearer token.</p>
-      <pre tabIndex={0}><code>{`curl https://rusk-kitchen.vercel.app/api/v1/kitchen \\
+      <pre tabIndex={0}><code>{`curl ${siteUrl}/api/v1/kitchen \\
   -H "Authorization: Bearer $RUSK_KEY"`}</code></pre>{table(false)}</section>
     <section className="section prose"><h2>Good to know</h2><ul>
       <li>Changes answer with the whole kitchen as it is afterwards.</li>

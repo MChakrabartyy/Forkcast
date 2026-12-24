@@ -31,6 +31,16 @@ describe('days', () => {
 });
 
 describe('ingredient lines', () => {
+  test('never offers raw chicken to a recipe that starts from cooked', () => {
+    expect(parseLine('2 cups Chicken, cooked and chopped').item).toBe('cooked-chicken');
+    expect(parseLine('2 lb chicken breasts, uncooked').item).toBe('chicken-breast');
+    const casserole = recipes.find(recipe => recipe.id === 'easy-chicken-and-rice-casserole')!;
+    expect(match(casserole, [food('chicken-thighs', 0)], today).uses).toEqual([]);
+  });
+  test('takes "anything you like" as a choice, not a need', () => {
+    expect(parseLine('Any ingredients you want. ie, veggies, chicken, or beans')).toMatchObject({ item: null, optional: true });
+    expect(parseLine('1-2 tortillas. You can decide if you want it folded.')).toMatchObject({ item: 'tortillas', optional: false });
+  });
   test.each([
     ['400g (15 oz) potatoes (firm/waxy)', 400, 'g', 'potatoes'],
     ['1 1/2 cups flour', 1.5, 'cup', 'flour'],
