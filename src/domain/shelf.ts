@@ -10,6 +10,12 @@ export function shelfDays(item: Ingredient | undefined, place: Place): number | 
   return life && life[0] <= longLife ? life[0] : null;
 }
 
+/** True only for food we know keeps. No use-by day can also mean that we can't tell. */
+export function keepsForMonths(ingredientId: string | null, place: Place): boolean {
+  const item = ingredient(ingredientId);
+  return !!item && (item.source === null || (item.keeps[place]?.[0] ?? 0) > longLife);
+}
+
 /** Uses the short end of the USDA range, counted from the day the food came home. */
 export function suggestUseBy(ingredientId: string | null, place: Place, from: Day): Day | null {
   const days = shelfDays(ingredient(ingredientId), place);

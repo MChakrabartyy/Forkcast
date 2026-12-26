@@ -108,16 +108,19 @@ export function AddFood({ onClose, scan = false }: { onClose: () => void; scan?:
   const { today, pantry } = useKitchen();
   const [scanning, setScanning] = useState(scan);
   const [added, setAdded] = useState<string[]>([]);
+  const [unsure, setUnsure] = useState<string | null>(null);
   function add(food: FoodInput) {
     act({ type: 'addFood', foods: [food] });
     setAdded(names => [food.name, ...names]);
+    setUnsure(food.ingredientId === null ? food.name : null);
   }
   return <Sheet title="Add food" onClose={onClose}>
     <div className="stack">
       {added.length > 0 && <p role="status">Added {added.slice(0, 3).join(', ')}{added.length > 3 ? ` and ${added.length - 3} more` : ''}.</p>}
+      {unsure && <p className="soft small">Rusk can’t tell which food {unsure} is, so it has no use-by day and won’t count towards recipes. If it’s a plain ingredient, add it by name below.</p>}
       {scanning
         ? <Scanner onFound={product => {
-          add({ id: newId(), name: product.name, ...(product.ingredientId && { ingredientId: product.ingredientId }), amount: product.size });
+          add({ id: newId(), name: product.name, ingredientId: product.ingredientId, ...(product.place && { place: product.place }), amount: product.size });
           setScanning(false);
         }} />
         : <FoodPicker today={today} taken={pantry.flatMap(item => item.ingredientId ?? [])} onAdd={add} />}

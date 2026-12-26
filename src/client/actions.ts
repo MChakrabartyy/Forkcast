@@ -4,7 +4,7 @@ import { suggestUseBy } from '../domain/shelf.ts';
 import type { PantryItem, Place, Preferences } from '../domain/types.ts';
 import type { Snapshot } from '../server/kitchens.ts';
 
-export interface FoodInput { id: string; name: string; ingredientId?: string; place?: Place; amount?: string | null; useBy?: Day | null }
+export interface FoodInput { id: string; name: string; /** null means we know that we don't know it, so don't guess from the name. */ ingredientId?: string | null; place?: Place; amount?: string | null; useBy?: Day | null }
 
 export type Action =
   | { type: 'addFood'; foods: FoodInput[] }
@@ -40,7 +40,7 @@ export function toRequest(action: Action): Sent {
 }
 
 function toItem(food: FoodInput, today: Day): PantryItem {
-  const known = food.ingredientId ? ingredient(food.ingredientId) : findIngredient(food.name);
+  const known = food.ingredientId === undefined ? findIngredient(food.name) : ingredient(food.ingredientId);
   const place = food.place ?? known?.home ?? 'fridge';
   return {
     id: food.id, name: food.name, ingredientId: known?.id ?? null, place, amount: food.amount ?? null, addedOn: today,

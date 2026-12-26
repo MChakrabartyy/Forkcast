@@ -47,6 +47,19 @@ test('planning fills the list, and shopping fills the kitchen', async ({ page })
   await expect(page.locator('.item .name', { hasText: name }).first()).toBeVisible();
 });
 
+test('a scanned product Rusk can’t place gets no use-by claim', async ({ page }) => {
+  await setUp(page);
+  await tab(page, 'Kitchen');
+  await page.route('**/api/v1/products/*', route => route.fulfill({ json: { barcode: '3017620422003', name: 'Orange chicken', brand: null, size: '600 g', image: null, ingredientId: null, place: null, source: '' } }));
+  await page.getByLabel('Scan a barcode').click();
+  await page.getByLabel('Barcode digits').fill('3017620422003');
+  await page.getByRole('button', { name: 'Look up' }).click();
+  await expect(page.getByText(/can’t tell which food Orange chicken is/)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('heading', { name: 'No use-by day' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Keeps for months' })).toHaveCount(0);
+});
+
 test('keeps working offline and catches up', async ({ page, context }) => {
   await setUp(page);
   await page.waitForFunction(async () => Boolean(navigator.serviceWorker.controller) &&

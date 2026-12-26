@@ -55,6 +55,12 @@ export function findIngredient(text: string): Ingredient | undefined {
   return undefined;
 }
 
+/** Finds a food only when the whole text is its name, for places where a wrong guess is worse than none. */
+export function exactIngredient(text: string): Ingredient | undefined {
+  const parts = words(text);
+  return byId.get((exact.get(parts.join(' ')) ?? loose.get(parts.map(singular).join(' ')))?.id ?? '');
+}
+
 /** Ranks foods for a type-ahead box. */
 export function searchIngredients(query: string, limit = 8): Ingredient[] {
   const needle = query.trim().toLowerCase();
