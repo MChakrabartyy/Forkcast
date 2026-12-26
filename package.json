@@ -1,0 +1,46 @@
+{
+  "name": "rusk",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "release": "node scripts/migrate.ts && next build",
+    "cloudflare": "opennextjs-cloudflare build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "node scripts/migrate.ts",
+    "import:recipes": "node scripts/import-recipes.ts",
+    "measure": "node scripts/measure.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@opennextjs/cloudflare": "1.21.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

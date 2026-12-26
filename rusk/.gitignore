@@ -1,9 +1,0 @@
-node_modules/
-.expo/
-.vercel/
-dist/
-ios/
-android/
-.env*
-*.log
-.DS_Store

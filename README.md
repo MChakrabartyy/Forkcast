@@ -1,111 +1,64 @@
-# Forkcast
+# Rusk
 
-## Rusk
+Rusk knows how long your food keeps and picks a dinner that uses it in time. It plans the week around what goes off first, writes the shopping list, and reads the recipe out one step at a time. It runs in the browser and installs to a phone's home screen.
 
-Rusk is the current installable app. It reads product barcodes, saves ingredients to a pantry, and turns three dinners into one grocery list.
+It began as a prototype called Forkcast. That code is in this repository's history.
 
-[Open Rusk](https://rusk-kitchen.vercel.app/) · [Source and setup](rusk/README.md) · [Try a live barcode lookup](https://rusk-kitchen.vercel.app/api/product?code=0076808280081)
+<p>
+  <img src="public/screens/tonight.webp" width="240" alt="Tonight's dinner, with the food it uses up marked by day">
+  <img src="public/screens/week.webp" width="240" alt="A week of planned dinners">
+  <img src="public/screens/cook.webp" width="240" alt="Cook mode with a running timer">
+</p>
 
-## Original Forkcast prototype
+On 1,000 simulated kitchens, a week planned by Rusk cooked 87% of the food that was due that week in time. Picking whatever used the most food, without looking at dates, managed 62%. `npm run measure` repeats it, and `scripts/measure.ts` says what it assumes.
 
-**Dinner, decided.** Forkcast looks at your calendar, what's actually in your fridge, your health data, and your budget — and tells you what to make tonight, and why, instead of you bouncing between five apps that don't talk to each other.
+The colors are day dots. Restaurant kitchens put a colored sticker on stored food, one color for each weekday, so anyone can see what to use first.
 
-**Live:** https://forkcast-manishas-projects-80cd5577.vercel.app — open in Safari on iPhone → Share → Add to Home Screen, it installs like a real app, no App Store needed.
+## Run it
 
-<img src="docs/screenshots/tonight-light.png" width="280" alt="Tonight screen, light mode"> <img src="docs/screenshots/tonight-dark.png" width="280" alt="Tonight screen, dark mode"> <img src="docs/screenshots/recipe-detail.png" width="280" alt="Recipe detail with goal-aware nutrition note">
+You need Node 22 or newer. There is no database to install: without `DATABASE_URL`, Rusk runs Postgres inside Node and keeps its data in `.data/`.
 
-## The problem
-
-Every app in this space solves one slice of "what's for dinner": pantry trackers (Crumb, Cooklist) know what you have but nothing about your evening; meal planners (AnyList, Plan to Eat) know your calendar but nothing about your pantry; calorie trackers know your goals but nothing about either. None of them combine calendar + pantry + health + budget into one decision — so you're still doing the math yourself at 6pm, exhausted. See [`docs/PRD.md`](docs/PRD.md) for the full competitive breakdown.
-
-## What it does
-
-| | |
-|---|---|
-| **Tonight** — one suggestion, with the reasoning shown ("free after 6:30 · recovery is low so this stays quick · uses what you already have"), not just a recipe card | <img src="docs/screenshots/tonight-light.png" width="200"> |
-| **Discover** — browse by cuisine, or swipe through options Tinder-style; the app remembers what you like and reorders cuisines accordingly | <img src="docs/screenshots/discover-cuisines.png" width="200"> |
-| **Recipe detail** — full ingredients and steps, plus a calorie note adjusted to your stated goal (cutting, bulking, maintaining) | <img src="docs/screenshots/recipe-detail.png" width="200"> |
-| **Pantry + receipt scan** — low-friction quick-add, aging-colored by freshness, with a mock "scan a receipt" flow that populates it for you | <img src="docs/screenshots/receipt-scan.png" width="200"> |
-| **Settings** — goals, diet, connected integrations, budget, notifications, all in one place | <img src="docs/screenshots/settings.png" width="200"> |
-
-Onboarding asks your goal and diet up front; recipes that don't fit get filtered out everywhere in the app, not just on one screen.
-
-## What's real vs. mocked (read this before assuming anything)
-
-This is a **Phase 0 prototype** — the UX and product thesis are real and fully interactive; the data sources behind them are not live yet, by design (see [`docs/Rules.md`](docs/Rules.md)):
-
-- **Calendar, WHOOP, Apple Health** — shown as connected with realistic sample data. No OAuth flow exists yet.
-- **Receipt scanning** — the upload flow is real, the OCR is a 1.4s timer that returns a fixed item list. Real parsing needs a backend and a service like Veryfi or Taggun (see [`docs/FeatureRecommendations.md`](docs/FeatureRecommendations.md)).
-- **Pantry "freshness" and recipe photos** — deliberately approximate. Pantry items decay by a simple day-count heuristic rather than claiming real shelf-life accuracy; dish photos are sourced per category, not photographed per dish, with a verified fallback if an image fails to load.
-- **Grocery pricing** — directionally useful, not live per-store. No small team gets real-time retailer pricing access; the app is honest about that instead of faking it.
-
-Everything else — the recommendation logic, diet filtering, preference learning from swipes, the onboarding flow, dark mode — runs on real client-side logic against the mock data, not canned screens.
-
-## Architecture
-
-```
-React 19 + TypeScript + Vite 6
-Tailwind CSS v4 + shadcn/ui (Nova preset: Geist font, Lucide icons)
-framer-motion (swipe gestures)
-localStorage for preferences/goals/theme (no backend yet — see roadmap)
-Deployed: Vercel · Source control: this repo
-```
-
-Why this stack: a static prototype doesn't need Next.js's SSR/API routes, so Vite kept the build fast and the dependency surface small. shadcn/ui over hand-rolled components so the design system is extendable (swap in 21st.dev components later) instead of fighting bespoke CSS. Full rationale in [`docs/TechSpec.md`](docs/TechSpec.md) and [`docs/design.md`](docs/design.md).
-
-```
-fridge-app/src/
-├── components/        screens (TonightScreen, DiscoverScreen, PantryScreen, BudgetScreen)
-│   ├── ui/             shadcn primitives — edit in place when a primitive needs a new variant
-│   └── *Sheet.tsx       Settings, RecipeDetail, ReceiptScan — all slide-over sheets
-├── data/mock.ts        the entire fake dataset — this is what gets replaced by real APIs in Phase 1
-├── lib/
-│   ├── theme.ts         effort-tier → gradient/icon mapping, the actual "forecast" brand mechanism
-│   ├── goals.ts         goal/diet state + the calorie-note heuristic
-│   └── preferences.ts   cuisine-preference learning (localStorage-backed)
-└── hooks/useTheme.ts    dark mode toggle
-```
-
-## Running it locally
-
-```bash
-cd fridge-app
+```sh
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-checks via tsc -b, then builds
+npm run dev
 ```
 
-No environment variables needed — there's no backend yet.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Checks the ranking, planning and storage rules, and the kitchen on an embedded Postgres |
+| `npm run build && npm run test:e2e` | Walks through the app and website in Chromium |
+| `npm run typecheck` | Checks types |
+| `npm run measure` | Repeats the simulation above, in about a minute |
+| `npm run db:migrate` | Applies `db/migrations` to `DATABASE_URL` |
+| `npm run import:recipes -- <folder>` | Rebuilds the recipes from a checkout of Public Domain Recipes |
 
-## Decisions and tradeoffs (the actual engineering judgment calls)
+## How it fits together
 
-A few things that happened during the build that are more interesting than "it works":
+- `src/domain` holds the rules as plain functions: reading an ingredient line, working out a use-by day, ranking dinners, filling a week, adding up a list. The server and the phone run the same code.
+- `src/server` keeps kitchens in Postgres. Every change locks its kitchen, so two phones can't leave a half-built list.
+- `src/app/api/v1` is the API. `/developers` describes it, and `/api/v1/openapi.json` is generated from the same schemas that check each request.
+- `src/app/mcp` is the MCP server for AI assistants. Its tools live in `src/server/tools.ts`, and the ones that touch a kitchen need that kitchen's API key.
+- `src/client` is the phone app. A change shows at once, waits in a queue, and is sent when there is signal.
+- `data` holds 209 recipes and 260 foods.
 
-- **Vite 8 needed Node 20.19+; this machine has 20.17.** Rather than touch the global Node install mid-build, pinned `vite@^6` and `@vitejs/plugin-react@^4` — a dependency downgrade is reversible in seconds, a Node upgrade is not something to do under time pressure.
-- **The shadcn CLI silently wrote new components to a stray `@/` directory at the repo root** instead of resolving the `@/components/ui` alias correctly. Caught it by noticing the install paths the CLI printed looked wrong, diffed the duplicate `button.tsx` against the real one (identical, safe to discard), moved the genuinely new files into place, and deleted the stray directory.
-- **`loading="lazy"` on dish photos caused them to silently not paint** in automated screenshots, even though the network request succeeded — removed it, since these are above-the-fold images with no real lazy-load benefit anyway. Don't assume a passing network request means a passing visual check.
-- **Vercel's default SSO deployment protection put the project's own clean URL behind a login wall** after a rename. Diagnosed with `vercel project protection`, disabled it deliberately for public demo access rather than working around it with an uglier URL.
-- **Diet filtering had to be real, not cosmetic** — toggling keto in Settings actually changes which recipe `pickTonightSuggestions()` returns, with the displayed reasoning text regenerated to match, because a personalization feature that doesn't change behavior isn't a feature.
+There are no accounts. A kitchen opens with a cookie, a one-time invite, a recovery key or an API key, and only hashes of those are stored.
 
-## Roadmap
+## Put it online
 
-Phase 0 (this repo, done) proves the UX. Phase 1+ is the real build: Supabase (auth/Postgres/storage), Google Calendar OAuth, Spoonacular for recipes, WHOOP API, Apple HealthKit via a native bridge, real receipt OCR. Full phased plan in [`docs/implementationPlan.md`](docs/implementationPlan.md); current status in [`docs/Tracker.md`](docs/Tracker.md).
+Any host that runs Next.js and Postgres will do. Set `DATABASE_URL` to a Postgres database and `SITE_URL` to the address people will use, then run `npm run release`, which applies the migrations and builds.
 
-## Docs
+For Cloudflare Workers, apply the migrations with `npm run db:migrate`, build with `npm run cloudflare` and deploy with `npx opennextjs-cloudflare deploy`. `wrangler.jsonc` holds the settings, and `DATABASE_URL` is a Worker secret.
 
-| File | What's in it |
-|---|---|
-| [`docs/PRD.md`](docs/PRD.md) | Problem, competitive landscape, non-goals |
-| [`docs/TechSpec.md`](docs/TechSpec.md) | Architecture for both Phase 0 and the planned real build |
-| [`docs/design.md`](docs/design.md) | Visual system and why it looks the way it does |
-| [`docs/schema.md`](docs/schema.md) | Planned Postgres schema for Phase 1 |
-| [`docs/Rules.md`](docs/Rules.md) | Engineering guardrails — what this project will and won't pretend to be |
-| [`docs/Tracker.md`](docs/Tracker.md) | Live status of every feature, mock vs. real |
+## Known limits
 
-## Built with
+- Use-by days are estimates from the short end of each storage range.
+- 25 of the 209 recipes have an ingredient line Rusk can't read. They never show up for anyone who has set a diet or something to avoid.
+- Rusk knows whether you have a food, not how much. Half an onion counts as onions.
+- It doesn't send notifications. The calendar link can remind you instead.
 
-Designed and directed end-to-end by me — product decisions, architecture, design system, debugging — built by pairing with Claude Code rather than hand-typing every line. The decisions above are mine; the typing speed isn't.
+## Credits
 
-## License
-
-MIT
+- Recipes and photos: [Public Domain Recipes](https://github.com/ronaldl29/public-domain-recipes), under the Unlicense.
+- Storage times: [FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app), by the USDA, Cornell University and the Food Marketing Institute.
+- Barcodes: [Open Food Facts](https://world.openfoodfacts.org), under the Open Database License.
+- Type: [Archivo](https://fonts.google.com/specimen/Archivo), under the SIL Open Font License.
