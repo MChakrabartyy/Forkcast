@@ -17,7 +17,7 @@ export const preferences = z.object({
 }).partial();
 
 export const food = z.object({ id: z.uuid(), name, ingredientId: z.string().max(40).nullish(), place: place.optional(), amount: amount.optional(), useBy: day.nullish() })
-  .transform(({ useBy, ingredientId, ...rest }) => ({ ...rest, ...(useBy !== undefined && { useBy }), ...(ingredientId && { ingredientId }) }));
+  .transform(({ useBy, ingredientId, ...rest }) => ({ ...rest, ...(useBy !== undefined && { useBy }), ...(ingredientId !== undefined && { ingredientId }) }));
 export const foods = z.object({ foods: z.array(food).min(1).max(60) });
 export const foodChange = z.object({ name, place, amount, useBy: day.nullable() }).partial();
 export const outcome = z.enum(['used', 'tossed']).nullable();

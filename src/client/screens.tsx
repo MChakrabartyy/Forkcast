@@ -4,7 +4,7 @@ import { ingredient, searchIngredients } from '../domain/catalogue.ts';
 import { addDays, dayLabel, daysBetween, shortDate, weekday, weekdayNames, type Day } from '../domain/dates.ts';
 import { aisles } from '../domain/groceries.ts';
 import { match, rank, reason, suits, type Match } from '../domain/rank.ts';
-import { placesFor } from '../domain/shelf.ts';
+import { keepsForMonths, placesFor } from '../domain/shelf.ts';
 import type { PantryItem, Place, Recipe } from '../domain/types.ts';
 import { AddFood, newId } from './add-food.tsx';
 import { Chips, DayDot, Icon, minutes, photoOf, Sheet, Stepper, Thumb, UseByDot } from './parts.tsx';
@@ -102,7 +102,7 @@ export function Kitchen() {
   const [open, setOpen] = useState<string | null>(null);
   const items = pantry.filter(item => place === 'all' || item.place === place);
   const groups = [...Map.groupBy(items, item => {
-    if (!item.useBy) return 'Keeps for months';
+    if (!item.useBy) return keepsForMonths(item.ingredientId, item.place) ? 'Keeps for months' : 'No use-by day';
     const left = daysBetween(today, item.useBy);
     return left < 0 ? 'Past its day' : left < 7 ? dayLabel(item.useBy, today) : 'After this week';
   })];
