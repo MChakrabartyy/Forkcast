@@ -2,6 +2,9 @@ node_modules/
 .next/
 .data/
 .vercel/
+.open-next/
+.wrangler/
+.dev.vars
 *.tsbuildinfo
 next-env.d.ts
 test-results/
