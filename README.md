@@ -37,6 +37,7 @@ npm run dev
 - `src/domain` holds the rules as plain functions: reading an ingredient line, working out a use-by day, ranking dinners, filling a week, adding up a list. The server and the phone run the same code.
 - `src/server` keeps kitchens in Postgres. Every change locks its kitchen, so two phones can't leave a half-built list.
 - `src/app/api/v1` is the API. `/developers` describes it, and `/api/v1/openapi.json` is generated from the same schemas that check each request.
+- `src/app/mcp` is the MCP server for AI assistants. Its tools live in `src/server/tools.ts`, and the ones that touch a kitchen need that kitchen's API key.
 - `src/client` is the phone app. A change shows at once, waits in a queue, and is sent when there is signal.
 - `data` holds 209 recipes and 260 foods.
 
@@ -44,7 +45,9 @@ There are no accounts. A kitchen opens with a cookie, a one-time invite, a recov
 
 ## Put it online
 
-Any host that runs Next.js and Postgres will do. On Vercel, add a Postgres database so that `DATABASE_URL` is set, and deploy. The build applies the migrations first. Set `SITE_URL` if you use your own domain. Vercel's Hobby plan and Neon's free plan are enough for a household.
+Any host that runs Next.js and Postgres will do. Set `DATABASE_URL` to a Postgres database and `SITE_URL` to the address people will use, then run `npm run release`, which applies the migrations and builds.
+
+For Cloudflare Workers, apply the migrations with `npm run db:migrate`, build with `npm run cloudflare` and deploy with `npx opennextjs-cloudflare deploy`. `wrangler.jsonc` holds the settings, and `DATABASE_URL` is a Worker secret.
 
 ## Known limits
 

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { addDays, isDay, type Day } from '../domain/dates.ts';
-import { getDb, type Database } from './db.ts';
+import { getDb, worker, type Database } from './db.ts';
 import { ApiError } from './errors.ts';
 import { findKitchen, type KeyKind } from './keys.ts';
 import { snapshot } from './kitchens.ts';
@@ -47,6 +47,8 @@ export const endSession = (request: Request) => cookie(request, '', 0);
 
 /** The address the hosting proxy saw. Used only to count tries, never stored on a kitchen. */
 export function caller(request: Request): string {
+  // Cloudflare sets this one itself. Elsewhere a visitor could make it up.
+  if (worker()) return request.headers.get('cf-connecting-ip') ?? 'unknown';
   return request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
 }
 
@@ -84,7 +86,14 @@ export function open(work: (call: Omit<Call, 'db'>) => Promise<Response> | Respo
 }
 
 export function withDb(work: (call: Call) => Promise<Response>) {
-  return open(async call => work({ ...call, db: await getDb() }));
+  return open(async call => {
+    const db = await getDb();
+    try {
+      return await work({ ...call, db });
+    } finally {
+      await db.close?.();
+    }
+  });
 }
 
 /** Signs the caller in by session cookie or `Authorization: Bearer` API key. */
