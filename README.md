@@ -10,7 +10,7 @@ It began as a prototype called Forkcast. That code is in this repository's histo
   <img src="public/screens/cook.webp" width="240" alt="Cook mode with a running timer">
 </p>
 
-On 1,000 simulated kitchens, a week planned by Rusk cooked 87% of the food that was due that week in time. Picking whatever used the most food, without looking at dates, managed 62%. `npm run measure` repeats it, and `scripts/measure.ts` says what it assumes.
+On 1,000 simulated kitchens, a week planned by Rusk cooked 87% of the food that was due that week in time. Picking whatever used the most food, without looking at dates, managed 63%. `npm run measure` repeats it, and `scripts/measure.ts` says what it assumes.
 
 The colors are day dots. Restaurant kitchens put a colored sticker on stored food, one color for each weekday, so anyone can see what to use first.
 
@@ -39,6 +39,7 @@ npm run dev
 - `src/app/api/v1` is the API. `/developers` describes it, and `/api/v1/openapi.json` is generated from the same schemas that check each request.
 - `src/app/mcp` is the MCP server for AI assistants. Its tools live in `src/server/tools.ts`, and the ones that touch a kitchen need that kitchen's API key.
 - `src/client` is the phone app. A change shows at once, waits in a queue, and is sent when there is signal.
+- A kitchen's own recipes are stored as typed in `kitchen_recipes`, and nobody else can see them. `src/server/import.ts` reads one from a link, using the recipe data sites publish for search engines.
 - `data` holds 209 recipes and 260 foods.
 
 There are no accounts. A kitchen opens with a cookie, a one-time invite, a recovery key or an API key, and only hashes of those are stored.
@@ -53,17 +54,19 @@ For Cloudflare Workers, apply the migrations with `npm run db:migrate`, build wi
 
 Nothing in Rusk calls a paid service. On the free plans of Cloudflare and Neon, reaching a limit stops the site until the limit resets and never sends a bill, as long as neither account is upgraded. These limits make that hard to reach:
 
-- 120 requests a minute from one address, checked before the database wakes. Cloudflare counts this per location, so it is approximate. The counters below live in Postgres and are exact.
+- 120 requests a minute from one address, checked before the database wakes. Cloudflare's own counter turns most of a flood away and lets a few extra through, so the server counts again, exactly. The counters below live in Postgres.
 - 600 requests every 15 minutes for one kitchen.
 - 20 new kitchens a day from one address, and 300 a day from everyone together.
 - 60 barcodes every 15 minutes from one address, and 2,000 new ones a day from everyone together.
-- 500 foods, 300 things to buy, 10 API keys and 30 signed-in phones for one kitchen. Request bodies stop at 100 KB.
+- 20 recipe links read an hour for one kitchen, and 1,000 a day from everyone together. A page is read up to 3 MB, and private network addresses are refused.
+- 500 foods, 300 things to buy, 100 recipes of its own, 10 API keys and 30 signed-in phones for one kitchen. Request bodies stop at 100 KB.
 - A key that can't be real is refused without asking the database, and `/api/v1/health` never touches it.
 
 `src/server/gate.ts` and `src/server/limits.ts` do the counting. A flood from many addresses can still use up a free day, which takes the site down until midnight UTC but costs nothing.
 
 ## Known limits
 
+- Some sites refuse to let Rusk read a recipe link. Copying the text in always works.
 - Use-by days are estimates from the short end of each storage range.
 - 25 of the 209 recipes have an ingredient line Rusk can't read. They never show up for anyone who has set a diet or something to avoid.
 - Rusk knows whether you have a food, not how much. Half an onion counts as onions.

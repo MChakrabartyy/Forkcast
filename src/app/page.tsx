@@ -85,6 +85,7 @@ export default function Home() {
         <div><h3>Rusk does</h3><ul>
           <li>Work out a use-by day for {ingredients.filter(item => item.source).length} foods, mostly from USDA storage data</li>
           <li>Suggest dinners from {recipes.length} real recipes, and plan the week</li>
+          <li>Take recipes of your own, typed in or read from a link</li>
           <li>Keep one kitchen, plan and shopping list for everyone at home</li>
           <li>Respect vegetarian, vegan and pescatarian diets, and ten things to avoid</li>
           <li>Read barcodes, run cooking timers and put dinners in your calendar</li>
@@ -93,7 +94,6 @@ export default function Home() {
           <li>Know if food is safe. A date is an estimate, so look and smell</li>
           <li>Promise to catch every allergen. Check the label if it matters</li>
           <li>Track amounts. Half an onion counts as onions</li>
-          <li>Take your own recipes yet</li>
           <li>Send notifications, show ads or ask who you are</li>
         </ul></div>
       </div>

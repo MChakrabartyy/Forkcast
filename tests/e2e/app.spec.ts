@@ -109,3 +109,43 @@ test('keys open one kitchen, and other sites can’t change it', async ({ page, 
   expect(await (await outside.get(`/api/v1/calendar/${feed}.ics`)).text()).toContain('Use up: Chicken thighs');
   expect((await page.request.patch('/api/v1/kitchen', { headers: { Origin: 'https://elsewhere.example' }, data: { name: 'Taken' } })).status()).toBe(403);
 });
+
+test('your own recipe, added without signal, is planned and shopped for', async ({ page, context }) => {
+  await setUp(page);
+  await tab(page, 'Recipes');
+  await page.getByRole('link', { name: 'Add yours' }).click();
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await expect(page.locator('form').getByRole('alert')).toHaveText('Give it a name.');
+  await context.setOffline(true);
+  await page.getByLabel('Name').fill('Gran’s leek pasta');
+  await page.getByLabel('Ingredients, one on each line').fill('- 400 g pasta\n- 2 leeks\n- 1 sachet of zorblax');
+  await expect(page.getByText(/Rusk doesn’t know “1 sachet of zorblax”/)).toBeVisible();
+  await page.getByLabel('Steps, one on each line').fill('1. Boil the pasta for 9 minutes.\n2. Stir in the leeks.');
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await expect(page.getByRole('heading', { name: 'Gran’s leek pasta' })).toBeVisible();
+  await expect(page.locator('.steps li')).toHaveCount(2);
+  await context.setOffline(false);
+  await page.getByRole('button', { name: 'Plan it' }).click();
+  await page.getByRole('button', { name: 'Tonight' }).click();
+  await tab(page, 'Shopping');
+  await expect(page.getByRole('checkbox', { name: /Leeks/ })).toBeVisible({ timeout: 25_000 });
+  await tab(page, 'Recipes');
+  await page.getByRole('button', { name: 'Yours' }).click();
+  await page.getByRole('link', { name: /Gran’s leek pasta/ }).click();
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: 'Delete this recipe' }).click();
+  await page.getByRole('button', { name: 'Delete recipe' }).click();
+  await expect(page.getByText('Gran’s leek pasta')).toHaveCount(0);
+});
+
+test('a recipe read from a link fills the form for checking', async ({ page }) => {
+  await setUp(page);
+  await page.route('**/api/v1/kitchen/recipes/read', route => route.fulfill({ json: { recipe: { title: 'Leek soup', minutes: 40, serves: 4, ingredients: ['2 leeks', '1 potato'], steps: ['Chop.', 'Boil.'], source: 'https://www.example.org/soup' } } }));
+  await tab(page, 'Recipes');
+  await page.getByRole('link', { name: 'Add yours' }).click();
+  await page.getByLabel('Copy it from a link').fill('example.org/soup');
+  await page.getByRole('button', { name: 'Read it' }).click();
+  await expect(page.getByLabel('Name')).toHaveValue('Leek soup');
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await expect(page.getByRole('link', { name: 'From example.org' })).toHaveAttribute('href', 'https://www.example.org/soup');
+});

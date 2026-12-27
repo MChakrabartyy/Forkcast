@@ -23,6 +23,9 @@ export const endpoints: Endpoint[] = [
   { method: 'patch', path: '/kitchen/groceries/{id}', does: 'Ticks or unticks an item.', body: schemas.tick },
   { method: 'delete', path: '/kitchen/groceries/{id}', does: 'Removes an item.' },
   { method: 'post', path: '/kitchen/groceries/put-away', does: 'Moves ticked items into the kitchen.' },
+  { method: 'post', path: '/kitchen/recipes/read', does: 'Reads a recipe from a web page, for you to check. Stores nothing.', body: schemas.recipeLink },
+  { method: 'put', path: '/kitchen/recipes/{recipe}', does: 'Adds your own recipe, or replaces it. You choose the id, a UUID.', body: schemas.ownRecipe },
+  { method: 'delete', path: '/kitchen/recipes/{recipe}', does: 'Deletes one of your own recipes.' },
   { method: 'put', path: '/kitchen/saved/{recipe}', does: 'Saves a recipe.' },
   { method: 'delete', path: '/kitchen/saved/{recipe}', does: 'Removes a saved recipe.' },
 ];

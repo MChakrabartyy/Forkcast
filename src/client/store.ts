@@ -1,5 +1,5 @@
 'use client';
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { toDay, type Day } from '../domain/dates.ts';
 import type { Recipe } from '../domain/types.ts';
 import type { Snapshot } from '../server/kitchens.ts';
@@ -161,7 +161,8 @@ export function start() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey) ?? 'null') as { base: Snapshot; queue: Waiting[] } | null;
     if (saved) {
-      base = saved.base;
+      // A copy saved by an older version has no recipes of its own.
+      base = { ...saved.base, own: saved.base.own ?? [] };
       queue = saved.queue;
       show({ status: 'ready' });
     }
@@ -190,5 +191,6 @@ export const useStore = () => useSyncExternalStore(subscribe, () => state, () =>
 export function useKitchen() {
   const { kitchen, ...app } = useStore();
   if (!kitchen) throw new Error('No kitchen is open.');
-  return { ...app, ...kitchen };
+  const recipes = useMemo(() => [...kitchen.own, ...app.recipes], [kitchen.own, app.recipes]);
+  return { ...app, ...kitchen, recipes };
 }

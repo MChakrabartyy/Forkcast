@@ -45,6 +45,10 @@ export interface Recipe {
   contains: string[];
   /** True when every line was recognised, so `contains` can be relied on. */
   known: boolean;
+  /** Added by a kitchen, and only shown there. */
+  own?: boolean;
+  /** The page an own recipe was copied from. */
+  source?: string | null;
 }
 
 export interface PantryItem {

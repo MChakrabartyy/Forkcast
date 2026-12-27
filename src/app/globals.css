@@ -59,6 +59,9 @@ img { display: block; max-width: 100%; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 620; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; }
 .field { width: 100%; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--sheet); font-size: 16px; }
+input.field, textarea.field { color: var(--ink); font-family: inherit; font-weight: 400; }
+.add-bar .button { white-space: nowrap; }
+textarea.field { min-height: 150px; padding: 12px 14px; line-height: 1.5; resize: vertical; field-sizing: content; }
 .field::placeholder { color: var(--soft); opacity: 1; }
 label .field, .label + .field { margin-top: 6px; }
 .label { font-size: 14px; font-weight: 640; }
@@ -76,7 +79,7 @@ label .field, .label + .field { margin-top: 6px; }
 .tabs a { flex: 1; max-width: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--soft); text-decoration: none; }
 .tabs a[aria-current] { color: var(--ink); font-weight: 720; }
 .tabs .mark { position: relative; }
-.tabs .count { position: absolute; top: -5px; left: 15px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--wed); color: #fff; font-size: 11px; line-height: 17px; text-align: center; }
+.tabs .count { position: absolute; top: -5px; left: 15px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--ink); color: var(--on-ink); font-size: 11px; line-height: 17px; text-align: center; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-bottom: 14px; }
 .top .icon-button:first-child { margin-left: -10px; }
 .top .icon-button:last-child { margin-right: -10px; }
@@ -121,7 +124,7 @@ label .field, .label + .field { margin-top: 6px; }
 .use-group { margin-top: 22px; }
 .use-group h2 { display: flex; align-items: center; gap: 9px; font-size: 17px; margin-bottom: 8px; }
 .add-bar { display: flex; gap: 8px; }
-.add-bar .field { display: flex; align-items: center; gap: 9px; color: var(--soft); text-align: left; }
+.add-bar button.field { display: flex; align-items: center; gap: 9px; color: var(--soft); text-align: left; }
 .search { position: relative; }
 .search svg { position: absolute; left: 13px; top: 14px; color: var(--soft); }
 .search .field { padding-left: 42px; }

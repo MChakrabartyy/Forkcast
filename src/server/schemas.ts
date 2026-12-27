@@ -33,6 +33,17 @@ export const cooked = z.object({
   finished: z.array(z.uuid()).max(60).default([]),
   leftovers: z.object({ id: z.uuid(), portions: z.int().min(1).max(20) }).nullish(),
 });
+export const recipeKey = z.uuid();
+export const ownRecipe = z.object({
+  title: z.string().trim().min(1, 'Give it a name.').max(80),
+  course: z.enum(['dinner', 'soup', 'light', 'breakfast', 'side', 'sweet']).default('dinner'),
+  minutes: z.int().min(1).max(2880).nullable().default(null),
+  serves: z.int().min(1).max(20).nullable().default(null),
+  ingredients: z.array(z.string().trim().min(1).max(200)).min(1, 'Add at least one ingredient.').max(60),
+  steps: z.array(z.string().trim().min(1).max(1500)).min(1, 'Add at least one step.').max(40),
+  source: z.url({ protocol: /^https?$/ }).max(500).nullable().default(null),
+}).refine(recipe => JSON.stringify(recipe).length <= 16_000, 'That recipe is too long for Rusk.');
+export const recipeLink = z.object({ url: z.string().trim().min(1).max(500) });
 export const grocery = z.object({ id: z.uuid(), name, amount: amount.optional() });
 export const tick = z.object({ got: z.boolean() });
 export const newKey = z.object({ kind: z.enum(['invite', 'recovery', 'api', 'feed']), label: z.string().trim().max(40).default('') });
