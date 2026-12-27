@@ -1,10 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rusk",
-  "main": ".open-next/worker.js",
+  "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rusk" }],
+  "durable_objects": { "bindings": [{ "name": "SERVER", "class_name": "Server" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Server"] }],
+  "ratelimits": [{ "name": "VISITORS", "namespace_id": "7801", "simple": { "limit": 120, "period": 60 } }],
+  "preview_urls": false,
   "observability": { "enabled": true }
 }

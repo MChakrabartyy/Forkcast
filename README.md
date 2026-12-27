@@ -47,7 +47,20 @@ There are no accounts. A kitchen opens with a cookie, a one-time invite, a recov
 
 Any host that runs Next.js and Postgres will do. Set `DATABASE_URL` to a Postgres database and `SITE_URL` to the address people will use, then run `npm run release`, which applies the migrations and builds.
 
-For Cloudflare Workers, apply the migrations with `npm run db:migrate`, build with `npm run cloudflare` and deploy with `npx opennextjs-cloudflare deploy`. `wrangler.jsonc` holds the settings, and `DATABASE_URL` is a Worker secret.
+For Cloudflare Workers, apply the migrations with `npm run db:migrate`, build with `npm run cloudflare` and deploy with `npx opennextjs-cloudflare deploy`. `wrangler.jsonc` holds the settings, and `DATABASE_URL` is a Worker secret. A small Worker (`cloudflare/worker.ts`) turns floods away and passes everything else to one Durable Object that runs the site, because the free plan stops an ordinary Worker after 10 ms of work.
+
+## Keeping it free
+
+Nothing in Rusk calls a paid service. On the free plans of Cloudflare and Neon, reaching a limit stops the site until the limit resets and never sends a bill, as long as neither account is upgraded. These limits make that hard to reach:
+
+- 120 requests a minute from one address, checked before the database wakes. Cloudflare counts this per location, so it is approximate. The counters below live in Postgres and are exact.
+- 600 requests every 15 minutes for one kitchen.
+- 20 new kitchens a day from one address, and 300 a day from everyone together.
+- 60 barcodes every 15 minutes from one address, and 2,000 new ones a day from everyone together.
+- 500 foods, 300 things to buy, 10 API keys and 30 signed-in phones for one kitchen. Request bodies stop at 100 KB.
+- A key that can't be real is refused without asking the database, and `/api/v1/health` never touches it.
+
+`src/server/gate.ts` and `src/server/limits.ts` do the counting. A flood from many addresses can still use up a free day, which takes the site down until midnight UTC but costs nothing.
 
 ## Known limits
 

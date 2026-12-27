@@ -30,6 +30,7 @@ export default function Page() {
       <li>Send <code>x-rusk-day: YYYY-MM-DD</code> with the cook’s local date. Without it, Rusk uses today in UTC.</li>
       <li>You choose the <code>id</code> of anything you add, as a UUID. Sending the same request twice adds it once.</li>
       <li>Errors look like <code>{'{"error": {"code", "message"}}'}</code>. A 429 means slow down.</li>
+      <li>Each address gets 120 requests a minute, and each kitchen 600 every 15 minutes. A kitchen holds up to 500 foods, 300 things to buy and 10 API keys.</li>
     </ul></section>
   </div></Site>;
 }

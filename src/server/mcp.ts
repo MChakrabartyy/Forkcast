@@ -3,7 +3,9 @@ import { ZodError } from 'zod';
 import type { Day } from '../domain/dates.ts';
 import type { Database } from './db.ts';
 import { ApiError } from './errors.ts';
-import { findKitchen } from './keys.ts';
+import { gate } from './gate.ts';
+import { caller, openKitchen, readText } from './http.ts';
+import { possible } from './keys.ts';
 import { siteUrl } from './site.ts';
 import { tools, type ToolCall } from './tools.ts';
 
@@ -52,18 +54,32 @@ const refuse = (error: ApiError) => Response.json({ error: { code: error.code, m
 export async function serveMcp(request: Request, getDb: () => Promise<Database>): Promise<Response> {
   let db: Database | undefined;
   try {
+    gate(caller(request));
     const today = dayIn(new URL(request.url).searchParams.get('tz'));
     const header = request.headers.get('authorization');
+    let parsedBody: unknown;
+    if (request.method === 'POST') {
+      try {
+        parsedBody = JSON.parse(await readText(request));
+      } catch (error) {
+        if (error instanceof ApiError) throw error;
+        throw new ApiError(400, 'bad_json', 'The request body isn’t valid JSON.');
+      }
+      // One request is one call. A batch would slip hundreds past the limits.
+      if (Array.isArray(parsedBody)) throw new ApiError(400, 'no_batches', 'Send one MCP message at a time.');
+    }
     let call: Partial<ToolCall> & { today: Day } = { today };
     if (header) {
       const key = header.match(/^Bearer\s+(\S+)$/i)?.[1];
+      const closed = new ApiError(401, 'no_kitchen', 'That API key doesn’t open a kitchen. Make one in Rusk, under Settings.');
+      if (!key || !possible(key, ['api'])) throw closed;
       db = await getDb();
-      const kitchenId = key ? await findKitchen(db, key, ['api']) : null;
-      if (!kitchenId) throw new ApiError(401, 'no_kitchen', 'That API key doesn’t open a kitchen. Make one in Rusk, under Settings.');
+      const kitchenId = await openKitchen(db, key, ['api']);
+      if (!kitchenId) throw closed;
       call = { today, db, kitchenId };
     }
-    const handler = createMcpHandler(() => build(call), { maxRequestBodySize: 100_000, onerror: error => console.error('MCP:', error.message) });
-    const response = await handler.fetch(request);
+    const handler = createMcpHandler(() => build(call), { onerror: error => console.error('MCP:', error.message) });
+    const response = await handler.fetch(request, parsedBody === undefined ? undefined : { parsedBody });
     // The older protocol streams, so tools can still be running here. Wait for them before the connection closes.
     return db?.close ? new Response(await response.text(), response) : response;
   } catch (error) {
