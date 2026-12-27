@@ -25,9 +25,25 @@ export function normalise(key: string): string {
   return text.toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0');
 }
 
+/** Tells a made-up key from a possible one without asking the database. */
+export function possible(key: string, kinds: KeyKind[]): boolean {
+  const text = normalise(key);
+  const patterns: Record<KeyKind, RegExp> = {
+    session: /^rs_[\w-]{43}$/, api: /^rk_[\w-]{43}$/, feed: /^rf_[\w-]{32}$/, invite: /^[0-9A-Z]{8}$/, recovery: /^[0-9A-Z]{20}$/,
+  };
+  return kinds.some(kind => patterns[kind].test(text));
+}
+
 export const hashKey = (key: string) => createHash('sha256').update(normalise(key)).digest('hex');
 
 export async function issueKey(db: Queryable, kitchenId: string, kind: KeyKind, label = ''): Promise<string> {
+  await db.query('delete from access_keys where kitchen_id = $1 and expires_at < now()', [kitchenId]);
+  if (kind === 'api') {
+    const [row] = await db.query<{ count: number }>(`select count(*)::int as count from access_keys where kitchen_id = $1 and kind = 'api'`, [kitchenId]);
+    if (row!.count >= 10) throw new ApiError(409, 'full', 'This kitchen has 10 API keys. Remove one first.');
+  }
+  // The 30 phones that joined last stay signed in.
+  if (kind === 'session') await db.query(`delete from access_keys where id in (select id from access_keys where kitchen_id = $1 and kind = 'session' order by created_at desc offset 29)`, [kitchenId]);
   const key = shapes[kind].make();
   const days = shapes[kind].days;
   await db.query(
@@ -39,6 +55,7 @@ export async function issueKey(db: Queryable, kitchenId: string, kind: KeyKind, 
 }
 
 export async function findKitchen(db: Queryable, key: string, kinds: KeyKind[]): Promise<string | null> {
+  if (!possible(key, kinds)) return null;
   const [row] = await db.query<{ kitchen_id: string }>(
     'select kitchen_id from access_keys where hash = $1 and kind = any($2) and (expires_at is null or expires_at > now())',
     [hashKey(key), kinds],

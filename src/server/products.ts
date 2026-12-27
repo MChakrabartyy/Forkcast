@@ -2,6 +2,7 @@ import { exactIngredient, findIngredient } from '../domain/catalogue.ts';
 import type { Ingredient, Place } from '../domain/types.ts';
 import type { Database } from './db.ts';
 import { ApiError } from './errors.ts';
+import { limit } from './limits.ts';
 import { siteUrl } from './site.ts';
 
 export interface Product {
@@ -76,6 +77,7 @@ export async function lookUp(db: Database, barcode: string): Promise<Product> {
   const [saved] = await db.query<{ payload: Product }>(`select payload from products where barcode = $1 and fetched_at > now() - interval '30 days'`, [barcode]);
   if (saved) return saved.payload;
 
+  await limit(db, 'product:everyone', 2000, 24 * 60, 'Rusk has looked up all the barcodes it can today. Type the food in instead.');
   const fields = 'product_name,product_name_en,brands,quantity,image_front_small_url,categories_tags';
   let response: Response;
   try {

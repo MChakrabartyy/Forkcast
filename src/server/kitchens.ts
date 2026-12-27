@@ -99,6 +99,14 @@ export async function updateKitchen(db: Database, id: string, today: Day, input:
   });
 }
 
+/** Far more than a home needs, and little enough that one kitchen can't fill the free database. */
+export const most = { foods: 500, groceries: 300, dinnersADay: 20, outcomesADay: 300 };
+
+async function checkRoom(tx: Queryable, id: string, table: 'pantry_items' | 'grocery_items', max: number, what: string): Promise<void> {
+  const [row] = await tx.query<{ count: number }>(`select count(*)::int as count from ${table} where kitchen_id = $1`, [id]);
+  if (row!.count > max) throw new ApiError(409, 'full', `A kitchen holds up to ${max} ${what}. Take some out first.`);
+}
+
 async function insertFood(tx: Queryable, id: string, today: Day, food: NewFood): Promise<void> {
   const known = food.ingredientId === undefined ? findIngredient(food.name) : ingredient(food.ingredientId);
   const place = food.place ?? known?.home ?? 'fridge';
@@ -112,6 +120,7 @@ async function insertFood(tx: Queryable, id: string, today: Day, food: NewFood):
 export async function addFood(db: Database, id: string, today: Day, foods: NewFood[]): Promise<void> {
   await change(db, id, async tx => {
     for (const food of foods) await insertFood(tx, id, today, food);
+    await checkRoom(tx, id, 'pantry_items', most.foods, 'foods');
     await syncGroceries(tx, id, today);
   });
 }
@@ -132,7 +141,10 @@ export async function updateFood(db: Database, id: string, today: Day, itemId: s
 async function takeFood(tx: Queryable, id: string, today: Day, itemIds: string[], outcome: 'used' | 'tossed' | null): Promise<void> {
   const gone = await tx.query<{ ingredient_id: string | null; name: string }>(
     'delete from pantry_items where kitchen_id = $1 and id = any($2) returning ingredient_id, name', [id, itemIds]);
-  if (!outcome) return;
+  if (!outcome || !gone.length) return;
+  await tx.query('delete from outcomes where kitchen_id = $1 and day < $2::date - 400', [id, today]);
+  const [row] = await tx.query<{ count: number }>('select count(*)::int as count from outcomes where kitchen_id = $1 and day = $2', [id, today]);
+  if (row!.count >= most.outcomesADay) return;
   for (const item of gone) {
     await tx.query('insert into outcomes (id, kitchen_id, ingredient_id, name, outcome, day) values ($1, $2, $3, $4, $5, $6)',
       [randomUUID(), id, item.ingredient_id, item.name, outcome, today]);
@@ -148,6 +160,7 @@ export async function removeFood(db: Database, id: string, today: Day, itemId: s
 
 export async function planMeal(db: Database, id: string, today: Day, day: Day, recipeId: string, serves?: number): Promise<void> {
   if (!recipesById.has(recipeId)) throw notFound('recipe');
+  if (day < addDays(today, -31) || day > addDays(today, 60)) throw new ApiError(400, 'too_far', 'Rusk plans up to 60 days ahead.');
   await change(db, id, async tx => {
     await tx.query(
       `insert into planned_meals (kitchen_id, day, recipe_id, serves)
@@ -194,6 +207,8 @@ export async function markCooked(db: Database, id: string, today: Day, input: Co
     const added = await tx.query('insert into cooked_meals (id, kitchen_id, recipe_id, day) values ($1, $2, $3, $4) on conflict (id) do nothing returning id',
       [input.id ?? randomUUID(), id, recipe.id, today]);
     if (!added.length) return;
+    const [row] = await tx.query<{ count: number }>('select count(*)::int as count from cooked_meals where kitchen_id = $1 and day = $2', [id, today]);
+    if (row!.count > most.dinnersADay) throw new ApiError(409, 'full', `Rusk counts up to ${most.dinnersADay} dinners a day.`);
     await tx.query('update planned_meals set cooked = true where kitchen_id = $1 and day = $2 and recipe_id = $3', [id, today, recipe.id]);
     await takeFood(tx, id, today, input.finished, 'used');
     if (input.leftovers) {
@@ -206,10 +221,13 @@ export async function markCooked(db: Database, id: string, today: Day, input: Co
   });
 }
 
-export async function addGrocery(db: Queryable, id: string, item: { id: string; name: string; amount?: string | null }): Promise<void> {
-  await db.query(
-    `insert into grocery_items (id, kitchen_id, ingredient_id, name, amount, origin) values ($1, $2, $3, $4, $5, 'manual') on conflict (id) do nothing`,
-    [item.id, id, findIngredient(item.name)?.id ?? null, item.name, item.amount ?? null]);
+export async function addGrocery(db: Database, id: string, item: { id: string; name: string; amount?: string | null }): Promise<void> {
+  await change(db, id, async tx => {
+    await tx.query(
+      `insert into grocery_items (id, kitchen_id, ingredient_id, name, amount, origin) values ($1, $2, $3, $4, $5, 'manual') on conflict (id) do nothing`,
+      [item.id, id, findIngredient(item.name)?.id ?? null, item.name, item.amount ?? null]);
+    await checkRoom(tx, id, 'grocery_items', most.groceries, 'things on the list');
+  });
 }
 
 export async function tickGrocery(db: Queryable, id: string, itemId: string, got: boolean): Promise<void> {
@@ -228,6 +246,7 @@ export async function putAway(db: Database, id: string, today: Day): Promise<num
     const bought = await tx.query<{ id: string; ingredient_id: string | null; name: string }>(
       'delete from grocery_items where kitchen_id = $1 and got returning id, ingredient_id, name', [id]);
     for (const item of bought) await insertFood(tx, id, today, { id: item.id, name: item.name, ingredientId: item.ingredient_id });
+    await checkRoom(tx, id, 'pantry_items', most.foods, 'foods');
     await syncGroceries(tx, id, today);
     return bought.length;
   });
