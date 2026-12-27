@@ -13,7 +13,7 @@ export default function Page() {
       <li>Barcodes are looked up in <a href="https://world.openfoodfacts.org">Open Food Facts</a>, under the Open Database License.</li>
     </ul>
     <h2>What Rusk can get wrong</h2><p>A use-by day is an estimate. It can’t know how warm your fridge is or how long the food sat in the store. Allergens are read from ingredient lists, which can be incomplete. If a mistake could make you ill, check the label yourself.</p>
-    <h2>What Rusk stores</h2><p>Your kitchen’s name, food, plans, list and preferences. It has no email, no name and no ads or tracking. One cookie keeps your phone signed in to your kitchen. To stop abuse, Rusk counts recent requests from each network address.</p>
+    <h2>What Rusk stores</h2><p>Your kitchen’s name, food, plans, list and preferences. It has no email, no name and no ads or tracking. One cookie keeps your phone signed in to your kitchen. To stop abuse, Rusk counts recent requests from each network address and each kitchen.</p>
     <p>When you look up a barcode, Open Food Facts receives the number from our server, not from your phone. Deleting your kitchen in Settings deletes all of it for everyone who shares it.</p>
   </div></Site>;
 }

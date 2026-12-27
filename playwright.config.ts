@@ -9,5 +9,5 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
     launchOptions: { executablePath: process.env.CHROME_PATH },
   },
-  webServer: { command: `npx next start -p ${port}`, url: `http://localhost:${port}/api/v1/health`, reuseExistingServer: true },
+  webServer: { command: `npx next start -p ${port}`, url: `http://localhost:${port}/api/v1/health`, reuseExistingServer: true, env: { VISITS_PER_MINUTE: '100000', KITCHENS_PER_VISITOR: '250' } },
 });

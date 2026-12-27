@@ -1,6 +1,4 @@
-import { json, withDb } from '@/server/http';
+import { json, open } from '@/server/http';
 
-export const GET = withDb(async ({ db }) => {
-  await db.query('select 1');
-  return json({ ok: true });
-});
+/** Says that the server answers. It leaves the database asleep, or anyone checking could use up its free hours. */
+export const GET = open(() => json({ ok: true }));

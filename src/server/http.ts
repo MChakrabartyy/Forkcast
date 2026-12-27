@@ -2,8 +2,11 @@ import { z } from 'zod';
 import { addDays, isDay, type Day } from '../domain/dates.ts';
 import { getDb, worker, type Database } from './db.ts';
 import { ApiError } from './errors.ts';
-import { findKitchen, type KeyKind } from './keys.ts';
+import { gate } from './gate.ts';
+import { findKitchen, possible, type KeyKind } from './keys.ts';
 import { snapshot } from './kitchens.ts';
+import { limit } from './limits.ts';
+import { network } from './visitor.ts';
 
 export const sessionCookie = 'rusk_session';
 type Params = Record<string, string>;
@@ -47,14 +50,38 @@ export const endSession = (request: Request) => cookie(request, '', 0);
 
 /** The address the hosting proxy saw. Used only to count tries, never stored on a kitchen. */
 export function caller(request: Request): string {
-  // Cloudflare sets this one itself. Elsewhere a visitor could make it up.
-  if (worker()) return request.headers.get('cf-connecting-ip') ?? 'unknown';
-  return request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
+  // cloudflare/worker.ts sets this one from the address Cloudflare saw. Elsewhere a visitor could make it up.
+  if (worker()) return request.headers.get('x-rusk-visitor') ?? 'unknown';
+  return network(request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local');
+}
+
+/** Reads a body and stops as soon as it is too long, so nobody can fill the memory. */
+export async function readText(request: Request, max = 100_000): Promise<string> {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      throw new ApiError(413, 'too_large', 'That is more than Rusk can take at once.');
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+/** Finds the kitchen a key opens and counts the request against it. */
+export async function openKitchen(db: Database, key: string, kinds: KeyKind[]): Promise<string | null> {
+  const kitchenId = await findKitchen(db, key, kinds);
+  if (kitchenId) await limit(db, `kitchen:${kitchenId}`, 600, 15);
+  return kitchenId;
 }
 
 export async function body<Schema extends z.ZodType>(request: Request, schema: Schema): Promise<z.infer<Schema>> {
-  const text = await request.text();
-  if (text.length > 100_000) throw new ApiError(413, 'too_large', 'That is more than Rusk can take at once.');
+  const text = await readText(request);
   let data: unknown;
   try {
     data = text ? JSON.parse(text) : {};
@@ -78,6 +105,7 @@ function failure(error: unknown): Response {
 export function open(work: (call: Omit<Call, 'db'>) => Promise<Response> | Response) {
   return async (request: Request, context: RouteContext): Promise<Response> => {
     try {
+      gate(caller(request));
       return await work({ request, url: new URL(request.url), params: await context.params, today: readDay(request) });
     } catch (error) {
       return failure(error);
@@ -85,21 +113,23 @@ export function open(work: (call: Omit<Call, 'db'>) => Promise<Response> | Respo
   };
 }
 
+export async function connect(work: (db: Database) => Promise<Response>): Promise<Response> {
+  const db = await getDb();
+  try {
+    return await work(db);
+  } finally {
+    await db.close?.();
+  }
+}
+
 export function withDb(work: (call: Call) => Promise<Response>) {
-  return open(async call => {
-    const db = await getDb();
-    try {
-      return await work({ ...call, db });
-    } finally {
-      await db.close?.();
-    }
-  });
+  return open(call => connect(db => work({ ...call, db })));
 }
 
 /** Signs the caller in by session cookie or `Authorization: Bearer` API key. */
 export function inKitchen(work: (call: KitchenCall) => Promise<Response>, kinds: KeyKind[] = ['session', 'api']) {
-  return withDb(async call => {
-    const { request, db } = call;
+  return open(async call => {
+    const { request } = call;
     const bearer = request.headers.get('authorization')?.match(/^Bearer\s+(\S+)$/i)?.[1];
     const key = bearer ?? readCookie(request);
     if (!bearer && key && request.method !== 'GET') {
@@ -108,9 +138,15 @@ export function inKitchen(work: (call: KitchenCall) => Promise<Response>, kinds:
       const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
       if (origin && new URL(origin).host !== host) throw new ApiError(403, 'wrong_origin', 'That request came from another site.');
     }
-    const kitchenId = key ? await findKitchen(db, key, bearer ? kinds.filter(kind => kind !== 'session') : kinds.filter(kind => kind === 'session')) : null;
-    if (!kitchenId) throw new ApiError(401, 'no_kitchen', 'Open a kitchen first.');
-    return work({ ...call, kitchenId });
+    const allowed = kinds.filter(kind => bearer ? kind !== 'session' : kind === 'session');
+    const closed = new ApiError(401, 'no_kitchen', 'Open a kitchen first.');
+    // A made-up key is refused here, before it can wake the database.
+    if (!key || !possible(key, allowed)) throw closed;
+    return connect(async db => {
+      const kitchenId = await openKitchen(db, key, allowed);
+      if (!kitchenId) throw closed;
+      return work({ ...call, db, kitchenId });
+    });
   });
 }
 
