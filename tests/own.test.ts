@@ -26,6 +26,13 @@ test('prices a blog prints beside its ingredients are left out, and nothing else
   expect(withoutPrice('1 Tbsp olive oil ($0.18)')).toBe('1 Tbsp olive oil');
   expect(withoutPrice('4 oz fresh spinach ($0.79***)')).toBe('4 oz fresh spinach');
   expect(withoutPrice('2 eggs (large)')).toBe('2 eggs (large)');
+  // Pages come from strangers. None of these may hold up the server.
+  const start = performance.now();
+  for (const text of [',', ' ', '(', '$', '$1', '*', ', $1']) {
+    withoutPrice(text.repeat(1_000_000));
+    for (let i = 0; i < 5_000; i++) withoutPrice(text.repeat(Math.floor(300 / text.length)));
+  }
+  expect(performance.now() - start).toBeLessThan(1_500);
 });
 
 test('garlic is counted in cloves once, and a whole head is not a clove', () => {

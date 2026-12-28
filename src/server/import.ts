@@ -6,8 +6,12 @@ import { siteUrl } from './site.ts';
 export type Found = Omit<Draft, 'id' | 'course'>;
 
 const maxBytes = 3_000_000;
-/** Some food blogs print what each ingredient cost, as in "1 onion (diced, $0.78)". */
-export const withoutPrice = (line: string) => line.replace(/\s*\(\s*[$£€]\d+(?:\.\d+)?\**\s*\)|[,\s]*[$£€]\d+(?:\.\d+)?\**(?=\s*(?:\)|$))/g, '').trim();
+/**
+ * Some food blogs print what each ingredient cost, as in "1 onion (diced, $0.78)".
+ * The page is a stranger's, so the work per line is bounded: long lines are left alone (the form refuses them anyway) and no part repeats freely.
+ */
+export const withoutPrice = (line: string) => line.length > 300 ? line
+  : line.replace(/\s{0,3}\(\s{0,3}[$£€]\d{1,5}(?:\.\d{1,3})?\*{0,5}\s{0,3}\)|[,\s]{0,3}[$£€]\d{1,5}(?:\.\d{1,3})?\*{0,5}(?=\s{0,3}(?:\)|$))/g, '').trim();
 
 const unreadable = () => new ApiError(422, 'unreadable', 'Rusk couldn’t find a recipe on that page. Copy the ingredients and steps in instead.');
 
