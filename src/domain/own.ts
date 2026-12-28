@@ -17,21 +17,37 @@ export interface Draft {
 
 const meatWords = /\b(chicken|beef|pork|bacon|ham|lamb|veal|turkey|sausage|chorizo|duck|meat|rabbit|venison|lard)\b/i;
 
+function flagsIn(line: Line): string[] {
+  const foods = [line.item, ...line.raw.split(/[,;/&+()]|\b(?:and|or|with)\b/i).map(part => findIngredient(part)?.id ?? null)];
+  const flags = foods.flatMap(id => ingredient(id)?.flags ?? []).filter(flag => flag !== 'staple');
+  return meatWords.test(line.raw) ? [...flags, 'meat'] : flags;
+}
+
 /** Allergens and food groups in the ingredient lines. "Flour, eggs and milk" on one line counts all three. */
-export function contents(lines: Line[]): string[] {
-  const foods = lines.flatMap(line => [line.item, ...line.raw.split(/[,;/&+()]|\b(?:and|or|with)\b/i).map(part => findIngredient(part)?.id ?? null)]);
-  const flags = new Set(foods.flatMap(id => ingredient(id)?.flags ?? []).filter(flag => flag !== 'staple'));
-  if (lines.some(line => meatWords.test(line.raw))) flags.add('meat');
-  return [...flags].sort();
+export const contents = (lines: Line[]): string[] => [...new Set(lines.flatMap(flagsIn))].sort();
+
+/** Lines read before. A kitchen's own recipes are read again on every request, and the words rarely change. */
+const read = new Map<string, { line: Line; flags: string[] }>();
+const readMost = 5000;
+
+function readLine(text: string): { line: Line; flags: string[] } {
+  const known = read.get(text);
+  if (known) return known;
+  const line = parseLine(text);
+  const entry = { line, flags: flagsIn(line) };
+  if (read.size >= readMost) read.delete(read.keys().next().value!);
+  read.set(text, entry);
+  return entry;
 }
 
 const tidy = (lines: string[]) => lines.map(line => line.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 export function toRecipe(draft: Draft): Recipe {
-  const lines = tidy(draft.ingredients).map(parseLine);
+  const found = tidy(draft.ingredients).map(readLine);
+  const lines = found.map(entry => entry.line);
   return {
     id: draft.id, title: draft.title, note: '', author: null, course: draft.course, cuisine: null, minutes: draft.minutes, roughTime: false,
-    serves: draft.serves, photo: false, lines, steps: tidy(draft.steps), contains: contents(lines), known: lines.every(line => line.item),
+    serves: draft.serves, photo: false, lines, steps: tidy(draft.steps), contains: [...new Set(found.flatMap(entry => entry.flags))].sort(), known: lines.every(line => line.item),
     own: true, source: draft.source,
   };
 }

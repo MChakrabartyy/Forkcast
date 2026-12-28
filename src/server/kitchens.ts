@@ -117,7 +117,7 @@ export async function updateKitchen(db: Database, id: string, today: Day, input:
 }
 
 /** Far more than a home needs, and little enough that one kitchen can't fill the free database. */
-export const most = { foods: 500, groceries: 300, recipes: 100, dinnersADay: 20, outcomesADay: 300 };
+export const most = { foods: 500, groceries: 300, recipes: 100, recipeText: 300_000, dinnersADay: 20, outcomesADay: 300 };
 
 async function checkRoom(tx: Queryable, id: string, table: 'pantry_items' | 'grocery_items' | 'kitchen_recipes', max: number, what: string): Promise<void> {
   const [row] = await tx.query<{ count: number }>(`select count(*)::int as count from ${table} where kitchen_id = $1`, [id]);
@@ -199,6 +199,9 @@ export async function keepRecipe(db: Database, id: string, today: Day, { id: rec
       [recipeId, id, JSON.stringify(draft)]);
     if (!kept.length) throw new ApiError(409, 'taken', 'That recipe id is taken. Use a new one.');
     await checkRoom(tx, id, 'kitchen_recipes', most.recipes, 'recipes of your own');
+    // They are all read and sent with every answer, so a hundred very long ones would slow the site down for everyone.
+    const [text] = await tx.query<{ size: number }>('select sum(length(draft::text))::int as size from kitchen_recipes where kitchen_id = $1', [id]);
+    if (text!.size > most.recipeText) throw new ApiError(409, 'full', 'Your own recipes take up all the room a kitchen has. Take one out first.');
     await syncGroceries(tx, id, today);
   });
 }
