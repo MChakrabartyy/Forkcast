@@ -17,6 +17,16 @@ for (const path of ['/', '/how', '/recipes', '/recipes/carbonara', '/keeps', '/d
 
 test('the home page finds a dinner', async ({ page }) => {
   await page.goto('/');
+  const found = page.locator('.found a');
+  await expect(found).toHaveCount(3);
+  await page.getByLabel('What needs eating?').fill('eggs, spinach, dragon scales');
   await page.getByRole('button', { name: 'Find a dinner' }).click();
-  await expect(page.locator('a[href^="/recipes/"].item')).toHaveCount(3);
+  await expect(page.getByText('Rusk doesn’t know dragon scales yet.')).toBeVisible();
+  await expect(found.first()).toContainText('spinach');
+  await expect(found.first()).toContainText('eggs');
+  await page.getByRole('button', { name: 'tofu, broccoli' }).click();
+  await expect(found.first()).toContainText('tofu');
+  await page.getByLabel('What needs eating?').fill('dragon scales');
+  await page.getByRole('button', { name: 'Find a dinner' }).click();
+  await expect(page.getByText('None of our dinners use that.')).toBeVisible();
 });

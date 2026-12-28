@@ -6,7 +6,8 @@ Rusk picks dinners that use up food before it goes off. Next.js 16, Postgres, pl
 - Never claim more than the data supports. Use-by days are estimates, and a recipe with an unread ingredient never passes a diet or allergy filter.
 - Rules live in `src/domain` as pure functions with relative `.ts` imports, because Node, the server and the browser all run them.
 - Everything on a phone must work offline. A new change goes in `src/client/actions.ts` with both its request and its local effect, and must be safe to send twice.
-- A color means a weekday and nothing else. Buttons and text stay black or white. Red is also used for food past its day.
+- A color means a weekday and nothing else. Buttons and text stay black or white. Red is also used for food past its day. The top of the home page wears today's color, so buttons there swap to its two tones.
+- Looks are written down in `DESIGN.md`. Change it together with `src/app/globals.css`.
 - No stand-in pictures, invented recipes or generated photos.
 - It must cost nothing to run. Ask before adding anything paid.
 - Read `node_modules/next/dist/docs/` before writing Next.js code.

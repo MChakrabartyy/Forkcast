@@ -37,12 +37,15 @@ export function Start() {
 
   if (step === 'hello') return <main className="app bare start">
     <header className="top"><Mark /></header>
+    <div>
     <h1>Cook what’s about to go.</h1>
     <p className="lead">Tell Rusk what’s in your kitchen. It knows how long each thing keeps, and picks a dinner that uses it in time.</p>
     <ul className="week-key">{[0, 1, 2, 3, 4, 5, 6].map(day => <li key={day}><span className={`dot day-${day}`} aria-hidden="true">{['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'][day]}</span></li>)}</ul>
     <p className="soft" style={{ marginTop: 14 }}>Every color is a day of the week, the way restaurant kitchens date their food.</p>
     <div className="stack section"><button className="button wide" onClick={() => setStep('eat')}>Set up my kitchen</button><button className="button plain wide" onClick={() => go('/app/join')}>Join a kitchen</button></div>
     <p className="soft small" style={{ marginTop: 14 }}>No account and no email.</p>
+    </div>
+    <div className="preview shot"><img src="/phone/tonight.webp" loading="lazy" alt="An example kitchen. Tonight’s dinner uses up the chicken thighs." width="780" height="1688" /></div>
   </main>;
 
   if (step === 'eat') return <main className="app bare">

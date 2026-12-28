@@ -5,8 +5,9 @@ import { addDays, dayLabel, daysBetween, isDay, weekday } from '../src/domain/da
 import { needsFor } from '../src/domain/groceries.ts';
 import { addAmounts, findTimers, formatAmount, parseLine } from '../src/domain/parse.ts';
 import { fillPlan } from '../src/domain/plan.ts';
-import { match, rank, suits } from '../src/domain/rank.ts';
+import { match, rank, rankFor, suits } from '../src/domain/rank.ts';
 import { suggestUseBy } from '../src/domain/shelf.ts';
+import { readFoods } from '../src/server/suggest.ts';
 import { defaultPreferences, type PantryItem, type Place, type Recipe } from '../src/domain/types.ts';
 
 const recipes = recipeData as unknown as Recipe[];
@@ -91,6 +92,12 @@ describe('catalogue', () => {
     expect(searchIngredients('courg')[0]!.id).toBe('zucchini');
     expect(findIngredient('something nobody eats')).toBeUndefined();
   });
+  test('leftover rice keeps like leftovers and cooks like rice', () => {
+    const [rice, stew] = readFoods([{ name: 'leftover rice' }, { name: 'leftovers' }], today);
+    expect(rice!.ingredientId).toBe('rice');
+    expect(rice!.useBy).toBe(stew!.useBy);
+    expect(stew!.ingredientId).toBe('leftovers');
+  });
   test('dates come from storage life, and only where one helps', () => {
     expect(suggestUseBy('chicken-breast', 'fridge', today)).toBe('2026-12-25');
     expect(suggestUseBy('chicken-breast', 'freezer', today)).toBeNull();
@@ -103,6 +110,14 @@ describe('suggestions', () => {
     const pantry = [food('mushrooms', 0), food('onions', 30, 'cupboard'), food('sour-cream', 1), food('garlic', 25, 'cupboard')];
     const [top] = rank(recipes, { pantry, today, preferences: defaultPreferences });
     expect(top!.uses.map(item => item.id)).toContain('mushrooms');
+  });
+  test('a typed list gets dinners that use it', () => {
+    const ask = (...names: string[]) => rankFor(recipes, { pantry: names.map(name => { const item = findIngredient(name)!; return { ...food(item.id, null, item.home), useBy: suggestUseBy(item.id, item.home, today) }; }), today, preferences: defaultPreferences }).slice(0, 3);
+    const uses = (result: { uses: PantryItem[] }) => result.uses.map(item => item.id);
+    for (const result of ask('eggs', 'spinach').slice(0, 2)) expect(uses(result)).toEqual(['spinach', 'eggs']);
+    for (const result of ask('eggs', 'spinach')) expect(uses(result)).toContain('spinach');
+    for (const result of ask('tofu', 'broccoli')) expect(uses(result).sort()).toEqual(['broccoli', 'tofu']);
+    expect(rankFor(recipes, { pantry: [], today, preferences: defaultPreferences })).toEqual([]);
   });
   test('food past its day is never counted as something you have', () => {
     const recipe = recipes.find(item => item.id === 'carbonara')!;

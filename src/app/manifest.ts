@@ -9,6 +9,6 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: '/icons/maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     shortcuts: [{ name: 'Shopping list', url: '/app/shop' }, { name: 'My kitchen', url: '/app/kitchen' }],
-    screenshots: ['tonight', 'week', 'cook'].map(name => ({ src: `/screens/${name}.webp`, sizes: '780x1688', type: 'image/webp', form_factor: 'narrow' as const })),
+    screenshots: ['tonight', 'week', 'cook'].map(name => ({ src: `/phone/${name}.webp`, sizes: '780x1688', type: 'image/webp', form_factor: 'narrow' as const })),
   };
 }

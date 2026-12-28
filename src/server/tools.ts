@@ -69,8 +69,8 @@ export const tools: Tool[] = [
     description: 'Ranks real recipes for a list of foods, putting food with the least time left first. Works without a kitchen. Use tonight for a kitchen you are signed in to.',
     input: schemas.suggest,
     run: (input, { today }) => {
-      const { suggestions, unknown } = suggestDinners(input as z.output<typeof schemas.suggest>, today);
-      return { suggestions: suggestions.map(entry => ({ ...entry, missing: entry.missing.map(nameOf), link: link(entry.recipe.id) })), unknown };
+      const { suggestions, unknown, unused } = suggestDinners(input as z.output<typeof schemas.suggest>, today);
+      return { suggestions: suggestions.map(entry => ({ ...entry, missing: entry.missing.map(nameOf), link: link(entry.recipe.id) })), unknown, unused };
     },
   }),
   tool({
