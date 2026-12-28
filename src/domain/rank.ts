@@ -90,6 +90,23 @@ export interface RankOptions {
   courses?: Recipe['course'][];
 }
 
+/** What a typed list adds to a food's urgency. Someone who names spinach wants a dinner with spinach in it. */
+function named(item: PantryItem, today: Day): number {
+  if (!item.useBy) return 6;
+  return daysBetween(today, item.useBy) <= 10 ? 38 : 22;
+}
+
+/**
+ * Ranks dinners for a list someone typed to ask what they can cook. Every dinner uses at least one of the foods,
+ * and one that uses more of them, or the ones that spoil first, beats one that is only easy to shop for. A typed list is
+ * never the whole kitchen, so things to buy count for less than they do at home.
+ */
+export function rankFor(recipes: Recipe[], options: RankOptions): Match[] {
+  return rank(recipes, options).filter(result => result.uses.length)
+    .map(result => ({ ...result, score: result.score + result.missing.length * 3 + result.uses.reduce((sum, item) => sum + named(item, options.today), 0) }))
+    .sort((a, b) => b.score - a.score || a.recipe.title.localeCompare(b.recipe.title));
+}
+
 export function rank(recipes: Recipe[], options: RankOptions): Match[] {
   const { pantry, today, preferences, recent = [], courses = ['dinner', 'soup', 'light'] } = options;
   return recipes

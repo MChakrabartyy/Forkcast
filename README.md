@@ -5,14 +5,14 @@ Rusk knows how long your food keeps and picks a dinner that uses it in time. It 
 It began as a prototype called Forkcast. That code is in this repository's history.
 
 <p>
-  <img src="public/screens/tonight.webp" width="240" alt="Tonight's dinner, with the food it uses up marked by day">
-  <img src="public/screens/week.webp" width="240" alt="A week of planned dinners">
-  <img src="public/screens/cook.webp" width="240" alt="Cook mode with a running timer">
+  <img src="public/phone/tonight.webp" width="240" alt="Tonight's dinner, with the food it uses up marked by day">
+  <img src="public/phone/week.webp" width="240" alt="A week of planned dinners">
+  <img src="public/phone/cook.webp" width="240" alt="Cook mode with a running timer">
 </p>
 
 On 1,000 simulated kitchens, a week planned by Rusk cooked 87% of the food that was due that week in time. Picking whatever used the most food, without looking at dates, managed 63%. `npm run measure` repeats it, and `scripts/measure.ts` says what it assumes.
 
-The colors are day dots. Restaurant kitchens put a colored sticker on stored food, one color for each weekday, so anyone can see what to use first.
+The colors are day dots. Restaurant kitchens put a colored sticker on stored food, one color for each weekday, so anyone can see what to use first. The top of the home page wears today's. [DESIGN.md](DESIGN.md) has the rest of the look.
 
 ## Run it
 

@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Commissioner } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { siteUrl } from '@/server/site';
 import './globals.css';
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--archivo' });
+const commissioner = Commissioner({ subsets: ['latin'], axes: ['FLAR'], variable: '--commissioner' });
+
+// Runs before the first paint, so the page never flashes in another day's color.
+const wearToday = 'document.documentElement.dataset.today=(new Date().getDay()+6)%7';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -12,6 +15,7 @@ export const metadata: Metadata = {
   description: 'Rusk knows how long your food keeps and picks a dinner that uses it in time. Free, with no account.',
   appleWebApp: { capable: true, title: 'Rusk', statusBarStyle: 'default' },
   openGraph: { siteName: 'Rusk', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
@@ -20,5 +24,5 @@ export const viewport: Viewport = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="en" className={archivo.variable}><body>{children}</body></html>;
+  return <html lang="en" className={commissioner.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: wearToday }} /></head><body>{children}</body></html>;
 }
