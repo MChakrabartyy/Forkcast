@@ -15,7 +15,7 @@ Makes a change show at once and reach the server when it can.
 
 **How it fails**
 - No signal, a server fault or a rate limit: the change stays in the queue and is tried again.
-- A change the server refuses is dropped, and the cook is told why. The screen goes back to the truth.
+- A change the server refuses is dropped, and the cook is told why. The screen goes back to the truth. A refused recipe is the exception: its text stays on the phone, and the Recipes screen offers it again.
 - A request can arrive twice when an answer is lost. New rows carry an id chosen by the phone, so the second copy does nothing.
 - If the phone's storage is full or blocked, the app still works but forgets its offline copy when it closes.
 
