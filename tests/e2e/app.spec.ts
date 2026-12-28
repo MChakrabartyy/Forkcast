@@ -138,6 +138,29 @@ test('your own recipe, added without signal, is planned and shopped for', async 
   await expect(page.getByText('Gran’s leek pasta')).toHaveCount(0);
 });
 
+test('a recipe the server refuses keeps its text until there is room', async ({ page }) => {
+  await setUp(page);
+  let full = true;
+  await page.route('**/api/v1/kitchen/recipes/*', route => full && route.request().method() === 'PUT'
+    ? route.fulfill({ status: 409, json: { error: { code: 'full', message: 'Your kitchen is full.' } } }) : route.fallback());
+  await tab(page, 'Recipes');
+  await page.getByRole('link', { name: 'Add yours' }).click();
+  await page.getByLabel('Name').fill('Leek soup');
+  await page.getByLabel('Ingredients, one on each line').fill('2 leeks');
+  await page.getByLabel('Steps, one on each line').fill('Boil the leeks.');
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await expect(page.getByText('Your kitchen is full. Your text is kept under Recipes.')).toBeVisible();
+  await page.goto('/app/recipes');
+  await expect(page.getByText('“Leek soup” wasn’t saved.')).toBeVisible();
+  await page.getByRole('link', { name: 'Finish it' }).click();
+  await expect(page.getByLabel('Steps, one on each line')).toHaveValue('Boil the leeks.');
+  full = false;
+  await page.getByRole('button', { name: 'Save recipe' }).click();
+  await expect(page.getByRole('heading', { name: 'Leek soup' })).toBeVisible();
+  await tab(page, 'Recipes');
+  await expect(page.getByText('wasn’t saved')).toHaveCount(0);
+});
+
 test('a recipe read from a link fills the form for checking', async ({ page }) => {
   await setUp(page);
   await page.route('**/api/v1/kitchen/recipes/read', route => route.fulfill({ json: { recipe: { title: 'Leek soup', minutes: 40, serves: 4, ingredients: ['2 leeks', '1 potato'], steps: ['Chop.', 'Boil.'], source: 'https://www.example.org/soup' } } }));

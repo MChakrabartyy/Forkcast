@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useSyncExternalStore } from 'react';
 import { toDay, type Day } from '../domain/dates.ts';
+import type { Draft } from '../domain/own.ts';
 import type { Recipe } from '../domain/types.ts';
 import type { Snapshot } from '../server/kitchens.ts';
 import { apply, toRequest, type Action } from './actions.ts';
@@ -39,13 +40,16 @@ export interface State {
   /** Changes made here that the server hasn't taken yet. */
   waiting: number;
   offline: boolean;
+  /** Recipes the server refused. The text is kept so nobody has to type it again. */
+  unsaved: Draft[];
   notice: string | null;
 }
 
 const saveKey = 'rusk.kitchen.v1';
 let base: Snapshot | null = null;
 let queue: Waiting[] = [];
-let state: State = { status: 'loading', kitchen: null, recipes: [], today: '2026-01-01', waiting: 0, offline: false, notice: null };
+let unsaved: Draft[] = [];
+let state: State = { status: 'loading', kitchen: null, recipes: [], today: '2026-01-01', waiting: 0, offline: false, unsaved: [], notice: null };
 const listeners = new Set<() => void>();
 let sending: Promise<void> | null = null;
 let started = false;
@@ -59,10 +63,10 @@ function set(change: Partial<State>) {
 function show(change: Partial<State> = {}) {
   const kitchen = base && queue.reduce((view, entry) => apply(view, entry.action, entry.day), base);
   try {
-    if (base) localStorage.setItem(saveKey, JSON.stringify({ base, queue }));
+    if (base) localStorage.setItem(saveKey, JSON.stringify({ base, queue, unsaved }));
     else localStorage.removeItem(saveKey);
   } catch { /* A full or blocked store only costs offline use. */ }
-  set({ kitchen, waiting: queue.length, ...change });
+  set({ kitchen, waiting: queue.length, unsaved, ...change });
 }
 
 export function say(notice: string) {
@@ -87,8 +91,11 @@ async function sendQueue() {
       // No signal or a server fault: keep the change and try again later.
       if (!failed.status || failed.status >= 500 || failed.status === 429) return set({ offline: true });
       queue = queue.slice(1);
+      const { action } = entry;
+      const kept = action.type === 'keepRecipe' && !queue.some(({ action: later }) => later.type === 'keepRecipe' && later.draft.id === action.draft.id);
+      if (kept) unsaved = [...unsaved.filter(draft => draft.id !== action.draft.id), action.draft];
       show();
-      say(failed.message);
+      say(kept ? `${failed.message} Your text is kept under Recipes.` : failed.message);
     }
   }
 }
@@ -100,6 +107,7 @@ function flush(): Promise<void> {
 
 export function act(action: Action) {
   queue = [...queue, { action, day: state.today }];
+  if (action.type === 'keepRecipe') unsaved = unsaved.filter(draft => draft.id !== action.draft.id);
   show();
   void flush();
 }
@@ -120,6 +128,12 @@ export async function ask(method: string, path: string, body?: unknown): Promise
   }
 }
 
+/** Throws away the text of a recipe that was refused. */
+export function discard(id: string) {
+  unsaved = unsaved.filter(draft => draft.id !== id);
+  show();
+}
+
 export function accept(next: Snapshot) {
   base = next;
   show({ status: 'ready', offline: false });
@@ -128,6 +142,7 @@ export function accept(next: Snapshot) {
 export function forget() {
   base = null;
   queue = [];
+  unsaved = [];
   show({ status: 'none' });
 }
 
@@ -159,11 +174,12 @@ export function start() {
   started = true;
   set({ today: toDay(new Date()) });
   try {
-    const saved = JSON.parse(localStorage.getItem(saveKey) ?? 'null') as { base: Snapshot; queue: Waiting[] } | null;
+    const saved = JSON.parse(localStorage.getItem(saveKey) ?? 'null') as { base: Snapshot; queue: Waiting[]; unsaved?: Draft[] } | null;
     if (saved) {
       // A copy saved by an older version has no recipes of its own.
       base = { ...saved.base, own: saved.base.own ?? [] };
       queue = saved.queue;
+      unsaved = saved.unsaved ?? [];
       show({ status: 'ready' });
     }
   } catch { /* Start from the server instead. */ }

@@ -3,7 +3,7 @@ import { createServer, type AddressInfo } from 'node:net';
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { apply, toRequest } from '../src/client/actions.ts';
 import { addDays } from '../src/domain/dates.ts';
-import { splitLines, toDraft, toRecipe, type Draft } from '../src/domain/own.ts';
+import { noRoom, room, splitLines, toDraft, toRecipe, type Draft } from '../src/domain/own.ts';
 import { parseLine } from '../src/domain/parse.ts';
 import { suits } from '../src/domain/rank.ts';
 import { calendar } from '../src/server/calendar.ts';
@@ -90,6 +90,13 @@ describe('in a kitchen', () => {
     for (let index = 0; index < kitchens.most.recipes; index += 1) await kitchens.keepRecipe(db, id, today, draft());
     await expect(kitchens.keepRecipe(db, id, today, draft())).rejects.toMatchObject({ status: 409 });
     expect((await look()).own).toHaveLength(kitchens.most.recipes);
+  });
+  test('the phone says there is no room before the server has to', () => {
+    const own = Array.from({ length: room.recipes }, () => toRecipe(draft()));
+    expect(noRoom(own, draft())).toMatch(/holds up to 100/);
+    expect(noRoom(own, { ...draft(), id: own[0]!.id })).toBeNull();
+    const long = Array.from({ length: 25 }, () => toRecipe(draft({ steps: Array(8).fill('x'.repeat(1450)) })));
+    expect(noRoom(long, draft())).toMatch(/all the room/);
   });
   test('stops before very long recipes can slow every answer down', async () => {
     const long = () => draft({ ingredients: Array.from({ length: 60 }, () => `1 cup ${'chopped onions and '.repeat(9)}`) });
