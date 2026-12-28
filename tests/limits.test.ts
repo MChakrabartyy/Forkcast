@@ -197,4 +197,17 @@ describe('on Cloudflare', () => {
     inside.mockRejectedValueOnce(new Error('overloaded'));
     expect((await entry.fetch(ask('/api/v1/kitchen', '3.3.3.3', faked), env)).status).toBe(503);
   });
+
+  test('the server counts again on Cloudflare, where the outer counter lets extra through', async () => {
+    const symbol = Symbol.for('__cloudflare-context__');
+    const host = globalThis as { [key: symbol]: unknown };
+    host[symbol] = { env: {} };
+    try {
+      const codes = [];
+      for (let index = 0; index < 125; index += 1) codes.push((await health(ask('/api/v1/health', '1.1.1.1', { headers: { 'x-rusk-visitor': '203.0.113.77' } }), context())).status);
+      expect(codes.filter(code => code === 200)).toHaveLength(120);
+    } finally {
+      delete host[symbol];
+    }
+  });
 });

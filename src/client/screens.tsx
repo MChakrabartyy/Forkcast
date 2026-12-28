@@ -232,27 +232,29 @@ export function Shop() {
   </>;
 }
 
-const courses = [['all', 'All'], ['ready', 'Nothing to buy'], ['saved', 'Saved'], ['dinner', 'Dinners'], ['soup', 'Soups'], ['light', 'Light'], ['breakfast', 'Breakfast'], ['side', 'Sides'], ['sweet', 'Sweet']] as const;
+const courses = [['all', 'All'], ['ready', 'Nothing to buy'], ['saved', 'Saved'], ['own', 'Yours'], ['dinner', 'Dinners'], ['soup', 'Soups'], ['light', 'Light'], ['breakfast', 'Breakfast'], ['side', 'Sides'], ['sweet', 'Sweet']] as const;
 
 export function Recipes() {
-  const { recipes, pantry, today, preferences, saved } = useKitchen();
+  const { recipes, pantry, today, preferences, saved, unsaved } = useKitchen();
   const [text, setText] = useState('');
   const [show, setShow] = useState<(typeof courses)[number][0]>('all');
   const [limit, setLimit] = useState(30);
   const found = useMemo(() => {
     const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-    return recipes.filter(recipe => suits(recipe, preferences))
+    // Your own recipes always show under Yours, even one Rusk can't check against your diet.
+    return recipes.filter(recipe => show === 'own' ? recipe.own : suits(recipe, preferences))
       .map(recipe => match(recipe, pantry, today))
-      .filter(({ recipe, missing }) => (show === 'all' || (show === 'saved' ? saved.includes(recipe.id) : show === 'ready' ? !missing.length : recipe.course === show)) &&
+      .filter(({ recipe, missing }) => (show === 'all' || show === 'own' || (show === 'saved' ? saved.includes(recipe.id) : show === 'ready' ? !missing.length : recipe.course === show)) &&
         words.every(word => `${recipe.title} ${recipe.cuisine ?? ''} ${recipe.lines.map(line => line.raw).join(' ')}`.toLowerCase().includes(word)))
       .sort((a, b) => b.score - a.score);
   }, [recipes, pantry, today, preferences, saved, show, text]);
   return <>
-    <header className="top"><h1>Recipes</h1><span className="soft">{found.length}</span></header>
+    <header className="top"><h1>Recipes</h1><A className="button plain" href="/app/recipes/new"><Icon name="add" size={19} />Add yours</A></header>
+    {unsaved.length > 0 && <p style={{ margin: '12px 0' }}>“{unsaved[0]!.title}” wasn’t saved. <A className="link" href="/app/recipes/new">Finish it</A></p>}
     <div className="search"><Icon name="search" size={21} /><input className="field" type="search" value={text} onChange={event => setText(event.target.value)} placeholder="A dish or an ingredient" aria-label="Search recipes" /></div>
     <div style={{ margin: '12px 0' }}><Chips label="Show" options={courses} value={show} onChange={value => { setShow(value); setLimit(30); }} /></div>
     {found.length > 0 ? <ul className="list">{found.slice(0, limit).map(result => <RecipeRow key={result.recipe.id} result={result} today={today} />)}</ul>
-      : recipes.length > 0 && <div className="blank-note"><h2>No match.</h2><p>{show === 'saved' ? 'Save a recipe and it waits for you here.' : 'Try one ingredient, or a different group.'}</p></div>}
+      : recipes.length > 0 && <div className="blank-note"><h2>No match.</h2><p>{show === 'saved' ? 'Save a recipe and it waits for you here.' : show === 'own' && !text ? 'Add a recipe you already cook, and Rusk plans with it too.' : 'Try one ingredient, or a different group.'}</p></div>}
     {found.length > limit && <button className="button plain wide" style={{ marginTop: 12 }} onClick={() => setLimit(limit + 30)}>Show more</button>}
   </>;
 }

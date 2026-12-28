@@ -40,6 +40,8 @@ function readUnit(text: string): { unit: Unit; factor: number; length: number } 
 const rawChicken = ['chicken-breast', 'chicken-thighs', 'whole-chicken'];
 
 function readItem(raw: string): string | null {
+  // "Chicken or veggie stock" is stock. Its first half alone reads as chicken.
+  if (/\b(chicken|beef|pork|fish|vegetable|veggie|veg)\s+(or|and\/or)\s+(\w+\s+)?(stock|broth|bouillon)\b/i.test(raw)) return 'broth';
   // "zucchini or bok choy" is zucchini, unless the first half names nothing we know.
   const item = (findIngredient(raw.split(/\s+or\s+/i)[0]!) ?? findIngredient(raw))?.id ?? null;
   // A recipe that starts from cooked chicken never cooks it through, so raw chicken can't stand in.

@@ -1,5 +1,6 @@
 import { findIngredient, ingredient } from '../domain/catalogue.ts';
 import type { Day } from '../domain/dates.ts';
+import { toRecipe, type Draft } from '../domain/own.ts';
 import { suggestUseBy } from '../domain/shelf.ts';
 import type { PantryItem, Place, Preferences } from '../domain/types.ts';
 import type { Snapshot } from '../server/kitchens.ts';
@@ -18,6 +19,8 @@ export type Action =
   | { type: 'removeGrocery'; id: string }
   | { type: 'putAway' }
   | { type: 'save'; recipeId: string; saved: boolean }
+  | { type: 'keepRecipe'; draft: Draft }
+  | { type: 'dropRecipe'; id: string }
   | { type: 'kitchen'; name?: string; preferences?: Partial<Preferences> };
 
 export interface Sent { method: string; path: string; body?: unknown }
@@ -35,6 +38,11 @@ export function toRequest(action: Action): Sent {
     case 'removeGrocery': return { method: 'DELETE', path: `/kitchen/groceries/${action.id}` };
     case 'putAway': return { method: 'POST', path: '/kitchen/groceries/put-away' };
     case 'save': return { method: action.saved ? 'PUT' : 'DELETE', path: `/kitchen/saved/${action.recipeId}` };
+    case 'keepRecipe': {
+      const { id, ...body } = action.draft;
+      return { method: 'PUT', path: `/kitchen/recipes/${id}`, body };
+    }
+    case 'dropRecipe': return { method: 'DELETE', path: `/kitchen/recipes/${action.id}` };
     case 'kitchen': return { method: 'PATCH', path: '/kitchen', body: { name: action.name, preferences: action.preferences } };
   }
 }
@@ -96,6 +104,14 @@ export function apply(state: Snapshot, action: Action, today: Day): Snapshot {
       pantry: byDay([...state.pantry, ...state.groceries.filter(item => item.got).map(item => toItem({ id: item.id, name: item.name, ingredientId: item.ingredientId ?? undefined }, today))]),
     };
     case 'save': return { ...state, saved: action.saved ? [...new Set([...state.saved, action.recipeId])] : state.saved.filter(id => id !== action.recipeId) };
+    case 'keepRecipe': {
+      const recipe = toRecipe(action.draft);
+      return { ...state, own: state.own.some(entry => entry.id === recipe.id) ? state.own.map(entry => entry.id === recipe.id ? recipe : entry) : [recipe, ...state.own] };
+    }
+    case 'dropRecipe': return {
+      ...state, own: state.own.filter(recipe => recipe.id !== action.id), saved: state.saved.filter(id => id !== action.id),
+      plan: state.plan.filter(meal => meal.recipeId !== action.id), cooked: state.cooked.filter(meal => meal.recipeId !== action.id),
+    };
     case 'kitchen': return {
       ...state, kitchen: { ...state.kitchen, name: action.name ?? state.kitchen.name }, preferences: { ...state.preferences, ...action.preferences },
     };

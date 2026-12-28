@@ -2,8 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { findIngredient, ingredient, searchIngredients } from '../domain/catalogue.ts';
 import { daysBetween, type Day } from '../domain/dates.ts';
+import { toDraft, toRecipe } from '../domain/own.ts';
 import { rank, reason, suits } from '../domain/rank.ts';
-import { recipes, recipesById } from './book.ts';
+import { bookWith, recipes, recipesById } from './book.ts';
 import type { Database } from './db.ts';
 import { ApiError, notFound } from './errors.ts';
 import * as kitchens from './kitchens.ts';
@@ -30,19 +31,21 @@ const tool = <Input extends z.ZodObject>(definition: Tool<Input>) => definition 
 
 const link = (id: string) => `${siteUrl}/recipes/${id}`;
 const nameOf = (id: string) => ingredient(id)?.name ?? id;
-const recipeId = z.string().max(80).describe('A recipe id from search_recipes or suggest_dinners');
+const recipeId = z.string().max(80).describe('A recipe id from a search, a suggestion or the plan');
 
 /** The kitchen as an assistant needs it: names and days, with ids only where another tool takes one. */
 async function describe({ db, kitchenId, today }: ToolCall) {
   const state = await kitchens.snapshot(db, kitchenId, today);
+  const book = bookWith(state.own);
   return {
     today, name: state.kitchen.name, preferences: state.preferences,
     food: state.pantry.map(item => ({
       id: item.id, name: item.name, place: item.place, amount: item.amount, useBy: item.useBy,
       daysLeft: item.useBy ? daysBetween(today, item.useBy) : null,
     })),
-    plan: state.plan.filter(meal => meal.day >= today).map(meal => ({ day: meal.day, recipeId: meal.recipeId, title: recipesById.get(meal.recipeId)!.title, serves: meal.serves, cooked: meal.cooked })),
+    plan: state.plan.filter(meal => meal.day >= today).map(meal => ({ day: meal.day, recipeId: meal.recipeId, title: book.get(meal.recipeId)!.title, serves: meal.serves, cooked: meal.cooked })),
     shoppingList: state.groceries.map(item => ({ name: item.name, amount: item.amount, got: item.got })),
+    ownRecipes: state.own.map(recipe => ({ recipeId: recipe.id, title: recipe.title })),
     last30Days: state.tally,
   };
 }
@@ -122,18 +125,19 @@ export const tools: Tool[] = [
     input: z.object({ maxMinutes: z.int().min(5).max(600).optional(), limit: z.int().min(1).max(10).default(3) }),
     run: async ({ maxMinutes, limit }, { db, kitchenId, today }) => {
       const state = await kitchens.snapshot(db, kitchenId, today);
+      const book = bookWith(state.own);
       const planned = state.plan.find(meal => meal.day === today);
-      const cooked = state.cooked.filter(meal => meal.day === today).map(meal => recipesById.get(meal.recipeId)!.title);
-      const results = rank(recipes, {
+      const cooked = state.cooked.filter(meal => meal.day === today).map(meal => book.get(meal.recipeId)!.title);
+      const results = rank([...recipes, ...state.own], {
         pantry: state.pantry, today, preferences: maxMinutes ? { ...state.preferences, maxMinutes } : state.preferences,
         recent: state.cooked.filter(meal => daysBetween(meal.day, today) < 10).map(meal => meal.recipeId),
       });
       return {
-        planned: planned ? { recipeId: planned.recipeId, title: recipesById.get(planned.recipeId)!.title, cooked: planned.cooked } : null,
+        planned: planned ? { recipeId: planned.recipeId, title: book.get(planned.recipeId)!.title, cooked: planned.cooked } : null,
         cookedToday: cooked,
         suggestions: results.slice(0, limit).map(result => ({
           recipeId: result.recipe.id, title: result.recipe.title, minutes: result.recipe.minutes, reason: reason(result, today),
-          uses: result.uses.map(item => item.name), missing: result.missing.map(nameOf), link: link(result.recipe.id),
+          uses: result.uses.map(item => item.name), missing: result.missing.map(nameOf), link: result.recipe.own ? `${siteUrl}/app/recipes/${result.recipe.id}` : link(result.recipe.id),
         })),
       };
     },
@@ -191,8 +195,29 @@ export const tools: Tool[] = [
     run: async ({ recipeId, finished }, call) => {
       const items = [];
       for (const food of finished) items.push(await findFood(call, food));
+      const { own } = await kitchens.snapshot(call.db, call.kitchenId, call.today);
       await kitchens.markCooked(call.db, call.kitchenId, call.today, { recipeId, finished: items.map(item => item.id) });
-      return { cooked: recipesById.get(recipeId)!.title, finished: items.map(item => item.name) };
+      return { cooked: bookWith(own).get(recipeId)!.title, finished: items.map(item => item.name) };
+    },
+  }),
+  tool({
+    name: 'read_own_recipe', title: 'Read one of your recipes', kitchen: true, reads: true,
+    description: 'Returns the ingredients and steps of a recipe this kitchen added. view_kitchen lists their ids.',
+    input: z.object({ recipeId }),
+    run: async (input, { db, kitchenId, today }) => {
+      const recipe = (await kitchens.snapshot(db, kitchenId, today)).own.find(entry => entry.id === input.recipeId);
+      if (!recipe) throw notFound('recipe');
+      return { ...toDraft(recipe), contains: recipe.contains, everyIngredientRecognised: recipe.known };
+    },
+  }),
+  tool({
+    name: 'add_own_recipe', title: 'Add your own recipe', kitchen: true, reads: false,
+    description: 'Adds a recipe the cook gave you to this kitchen. Only the kitchen can see it. Write one food per ingredient line, and never make up amounts or steps.',
+    input: schemas.ownRecipe,
+    run: async (input, call) => {
+      const draft = { ...input as z.output<typeof schemas.ownRecipe>, id: randomUUID() };
+      await kitchens.keepRecipe(call.db, call.kitchenId, call.today, draft);
+      return { recipeId: draft.id, title: draft.title, notRecognised: toRecipe(draft).lines.filter(line => !line.item).map(line => line.raw) };
     },
   }),
   tool({

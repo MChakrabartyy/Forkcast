@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo } from 'react';
 import { Cook, RecipeScreen } from './cooking.tsx';
+import { EditRecipe } from './own-recipe.tsx';
 import { Mark } from './mark.tsx';
 import { Icon } from './parts.tsx';
 import { A, usePath } from './route.tsx';
@@ -29,15 +30,15 @@ export function App() {
   if (status === 'unreachable') return <main className="app bare"><header className="top"><Mark /></header><h1>Can’t reach your kitchen.</h1><p className="lead">Check your signal and try again.</p><button className="button section" onClick={retry}>Try again</button></main>;
   if (status === 'none' || !kitchen) return <Start />;
 
-  const [, id, cooking] = path.match(/^\/app\/recipes\/([^/]+)(\/cook)?$/) ?? [];
-  const recipe = id ? recipes.find(entry => entry.id === id) : undefined;
-  if (recipe && cooking) return <Cook key={recipe.id} recipe={recipe} />;
+  const [, id, part] = path.match(/^\/app\/recipes\/([^/]+)(\/cook|\/edit)?$/) ?? [];
+  const recipe = id ? kitchen.own.find(entry => entry.id === id) ?? recipes.find(entry => entry.id === id) : undefined;
+  if (recipe && part === '/cook') return <Cook key={recipe.id} recipe={recipe} />;
   const tab = tabs.find(entry => entry.path === path);
   const Screen = tab?.screen;
   return <>
     <main className="app">
       {offline && <p className="offline" role="status">{waiting ? `Offline. ${waiting} ${waiting === 1 ? 'change is' : 'changes are'} saved here and will send later.` : 'Offline. This is your last copy.'}</p>}
-      {Screen ? <Screen /> : path === '/app/settings' ? <Settings /> : recipe ? <RecipeScreen key={recipe.id} recipe={recipe} />
+      {Screen ? <Screen /> : path === '/app/settings' ? <Settings /> : id === 'new' ? <EditRecipe key="new" /> : recipe?.own && part === '/edit' ? <EditRecipe key={recipe.id} recipe={recipe} /> : recipe ? <RecipeScreen key={recipe.id} recipe={recipe} />
         : id && !recipes.length ? null : <div className="blank-note"><h1>Not here.</h1><p>That page isn’t part of Rusk.</p><A className="button" href="/app">Back to tonight</A></div>}
     </main>
     <nav className="tabs" aria-label="Main">{tabs.map(entry => <A key={entry.path} href={entry.path} aria-current={entry.path === path ? 'page' : undefined}>

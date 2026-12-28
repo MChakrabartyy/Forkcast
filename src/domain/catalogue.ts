@@ -41,10 +41,11 @@ for (const item of ingredients) {
 /** Finds the longest known food name inside free text. The first one wins when two are the same length. */
 export function findIngredient(text: string): Ingredient | undefined {
   const parts = words(text);
+  const forms = [[exact, parts], [loose, parts.map(singular)]] as const;
   for (let size = Math.min(longest, parts.length); size > 0; size--) {
-    for (const [index, join] of [[exact, (list: string[]) => list.join(' ')], [loose, (list: string[]) => list.map(singular).join(' ')]] as const) {
+    for (const [index, list] of forms) {
       for (let start = 0; start + size <= parts.length; start++) {
-        const hit = index.get(join(parts.slice(start, start + size)));
+        const hit = index.get(list.slice(start, start + size).join(' '));
         if (!hit) continue;
         // "3 cloves of minced garlic" means garlic, not the spice.
         if (hit.id === 'cloves' && parts.includes('garlic')) return byId.get('garlic');

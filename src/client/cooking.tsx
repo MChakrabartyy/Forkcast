@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isStaple } from '../domain/catalogue.ts';
-import { addDays, weekday, weekdayNames } from '../domain/dates.ts';
+import { addDays, daysBetween, weekday, weekdayNames } from '../domain/dates.ts';
 import { findTimers, formatAmount } from '../domain/parse.ts';
-import { match, reason, standsFor, usable } from '../domain/rank.ts';
+import { match, reason, standsFor, suits, usable } from '../domain/rank.ts';
 import type { Line, Recipe } from '../domain/types.ts';
 import { newId } from './add-food.tsx';
 import { DayDot, Icon, photoOf, Sheet, Stepper, UseByDot } from './parts.tsx';
@@ -32,7 +32,7 @@ function Lines({ recipe, serves }: { recipe: Recipe; serves: number }) {
 }
 
 export function RecipeScreen({ recipe }: { recipe: Recipe }) {
-  const { today, pantry, saved, plan } = useKitchen();
+  const { today, pantry, saved, plan, preferences } = useKitchen();
   const [serves, setServes] = useServes(recipe);
   const [planning, setPlanning] = useState(false);
   const result = match(recipe, pantry, today);
@@ -45,13 +45,15 @@ export function RecipeScreen({ recipe }: { recipe: Recipe }) {
     {photoOf(recipe) && <img className="cover" src={photoOf(recipe)!} alt={recipe.title} />}
     <h1>{recipe.title}</h1>
     <div style={{ margin: '10px 0' }}><Facts recipe={recipe} /></div>
-    <p>{recipe.note}</p>
+    {recipe.note && <p>{recipe.note}</p>}
     <p className="soft" style={{ marginTop: 8 }}>{reason(result, today)}</p>
+    {recipe.own && !suits(recipe, preferences) && <p className="soft" style={{ marginTop: 8 }}>{recipe.known ? 'This doesn’t fit your diet settings, so Rusk won’t suggest it.' : 'Rusk can’t read every ingredient, so it can’t tell if this fits your diet settings and won’t suggest it.'}</p>}
     <section className="section">
       <div className="between" style={{ marginBottom: 10 }}><h2>What goes in</h2>{recipe.serves && <Stepper label="Servings" value={serves} onChange={setServes} />}</div>
       <Lines recipe={recipe} serves={serves} />
     </section>
     <section className="section"><h2>How it’s made</h2><ol className="steps">{recipe.steps.map((step, index) => <li key={index}><p>{step}</p></li>)}</ol></section>
+    {recipe.own && <p className="section row"><A className="button plain" href={`/app/recipes/${recipe.id}/edit`}>Edit</A>{recipe.source && <a className="link" href={recipe.source} target="_blank" rel="noreferrer">From {new URL(recipe.source).hostname.replace(/^www\./, '')}</a>}</p>}
     {recipe.author && <p className="section soft small">Recipe by {recipe.author}, shared in the public domain.</p>}
     <div className="sticky"><A className="button" href={`/app/recipes/${recipe.id}/cook`}>Start cooking</A><button className="button plain" onClick={() => setPlanning(true)}>Plan it</button></div>
     {planning && <Sheet title="Which night?" onClose={() => setPlanning(false)}><ul className="list">{Array.from({ length: 7 }, (_, index) => addDays(today, index)).map(day => {
@@ -157,8 +159,8 @@ export function Cook({ recipe }: { recipe: Recipe }) {
 function Finish({ recipe, onClose, onDone }: { recipe: Recipe; onClose: () => void; onDone: () => void }) {
   const { pantry, today } = useKitchen();
   const uses = match(recipe, pantry, today).uses;
-  // Fresh food is usually finished by one dinner. Dry goods usually aren't.
-  const [finished, setFinished] = useState(() => uses.filter(item => item.useBy).map(item => item.id));
+  // One dinner usually finishes food that is nearly due. It rarely finishes the butter or a bag of onions.
+  const [finished, setFinished] = useState(() => uses.filter(item => item.useBy && daysBetween(today, item.useBy) <= 7).map(item => item.id));
   const [portions, setPortions] = useState(0);
   const [ids] = useState(() => ({ meal: newId(), leftovers: newId() }));
   return <Sheet title="What’s gone?" onClose={onClose}>

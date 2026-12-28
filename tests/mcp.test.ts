@@ -41,7 +41,7 @@ describe.each(['legacy', 'auto'] as const)('a real MCP client, %s protocol', mod
 
   test('runs a kitchen with its API key', async () => {
     const client = await connect(mode, key);
-    expect((await client.listTools()).tools).toHaveLength(12);
+    expect((await client.listTools()).tools).toHaveLength(14);
     await client.callTool({ name: 'add_food', arguments: { foods: [{ name: 'spinach' }] } });
     const kitchen = JSON.parse(text(await client.callTool({ name: 'view_kitchen', arguments: {} })));
     expect(kitchen.food[0].name).toBe('spinach');
