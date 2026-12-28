@@ -91,6 +91,14 @@ describe('in a kitchen', () => {
     await expect(kitchens.keepRecipe(db, id, today, draft())).rejects.toMatchObject({ status: 409 });
     expect((await look()).own).toHaveLength(kitchens.most.recipes);
   });
+  test('stops before very long recipes can slow every answer down', async () => {
+    const long = () => draft({ ingredients: Array.from({ length: 60 }, () => `1 cup ${'chopped onions and '.repeat(9)}`) });
+    let kept = 0;
+    await expect((async () => { for (; kept < 60; kept += 1) await kitchens.keepRecipe(db, id, today, long()); })()).rejects.toMatchObject({ status: 409 });
+    const { own } = await look();
+    expect(own).toHaveLength(kept);
+    expect(JSON.stringify(own).length).toBeLessThan(1_000_000);
+  });
   test('the phone shows the same thing before the server answers, and twice is once', async () => {
     const mine = draft();
     const action = { type: 'keepRecipe', draft: mine } as const;

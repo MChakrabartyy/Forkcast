@@ -59,7 +59,7 @@ Nothing in Rusk calls a paid service. On the free plans of Cloudflare and Neon, 
 - 20 new kitchens a day from one address, and 300 a day from everyone together.
 - 60 barcodes every 15 minutes from one address, and 2,000 new ones a day from everyone together.
 - 20 recipe links read an hour for one kitchen, and 1,000 a day from everyone together. A page is read up to 3 MB, and private network addresses are refused as the connection opens.
-- 500 foods, 300 things to buy, 100 recipes of its own, 10 API keys and 30 signed-in phones for one kitchen. Request bodies stop at 100 KB.
+- 500 foods, 300 things to buy, 100 recipes of its own (300,000 characters in all), 10 API keys and 30 signed-in phones for one kitchen. Request bodies stop at 100 KB.
 - A key that can't be real is refused without asking the database, and `/api/v1/health` never touches it.
 
 `src/server/gate.ts` and `src/server/limits.ts` do the counting. A flood from many addresses can still use up a free day, which takes the site down until midnight UTC but costs nothing.
