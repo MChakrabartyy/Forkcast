@@ -65,7 +65,10 @@ export function parseLine(input: string): Line {
   rest = rest.replace(/^\+\s*(?![\d½⅓⅔¼¾⅛\s])/, '').replace(secondMeasure, '')
     .replace(/^\s*(?:of|x)\s+/i, '').trim();
   if (!Number.isFinite(value) || value <= 0 || !rest || /^(or|and|\+|each|to|\/|-)(\s|$)|^(cm|mm|inch|in)\b/i.test(rest)) return { raw, rest: raw, qty: null, unit: null, item, optional };
-  return { raw, rest, qty: value * (found?.factor ?? 1), unit: found?.unit ?? (item === 'garlic' ? 'clove' : 'piece'), item, optional };
+  // "2 garlic cloves" counts cloves, so the word mustn't come twice. A whole head is one piece.
+  const cloves = !found && item === 'garlic' && !/\b(heads?|bulbs?)\b/i.test(rest);
+  if (cloves) rest = rest.replace(/\b(garlic) cloves?\b|\bcloves? of (?=(?:\w+ )*garlic\b)/i, '$1');
+  return { raw, rest, qty: value * (found?.factor ?? 1), unit: found?.unit ?? (cloves ? 'clove' : 'piece'), item, optional };
 }
 
 const cups: Partial<Record<Unit, number>> = { tsp: 4.93, tbsp: 14.79, cup: 236.6, ml: 1 };

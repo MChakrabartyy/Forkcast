@@ -19,6 +19,28 @@ const draft = (change: Partial<Draft> = {}): Draft => ({
   ingredients: ['400 g pasta', '200 g spinach', '100 ml cream'], steps: ['Boil the pasta for 9 minutes.', 'Stir it all together.'], source: null, ...change,
 });
 
+test('prices a blog prints beside its ingredients are left out, and nothing else is', async () => {
+  const { withoutPrice } = await import('../src/server/import.ts');
+  expect(withoutPrice('½ lb penne pasta (uncooked, $0.49*)')).toBe('½ lb penne pasta (uncooked)');
+  expect(withoutPrice('1 yellow onion (small dice, (1.5 cups) $0.78)')).toBe('1 yellow onion (small dice, (1.5 cups))');
+  expect(withoutPrice('1 Tbsp olive oil ($0.18)')).toBe('1 Tbsp olive oil');
+  expect(withoutPrice('4 oz fresh spinach ($0.79***)')).toBe('4 oz fresh spinach');
+  expect(withoutPrice('2 eggs (large)')).toBe('2 eggs (large)');
+  // Pages come from strangers. None of these may hold up the server.
+  const start = performance.now();
+  for (const text of [',', ' ', '(', '$', '$1', '*', ', $1']) {
+    withoutPrice(text.repeat(1_000_000));
+    for (let i = 0; i < 5_000; i++) withoutPrice(text.repeat(Math.floor(300 / text.length)));
+  }
+  expect(performance.now() - start).toBeLessThan(1_500);
+});
+
+test('garlic is counted in cloves once, and a whole head is not a clove', () => {
+  expect(parseLine('2 garlic cloves (minced)')).toMatchObject({ qty: 2, unit: 'clove', rest: 'garlic (minced)' });
+  expect(parseLine('2 chopped cloves of garlic')).toMatchObject({ qty: 2, unit: 'clove', rest: 'chopped garlic' });
+  expect(parseLine('1 whole garlic head')).toMatchObject({ qty: 1, unit: 'piece', rest: 'whole garlic head' });
+});
+
 describe('reading an own recipe', () => {
   test('counts every food on a crowded line, so a diet filter can’t be fooled', () => {
     const recipe = toRecipe(draft({ ingredients: ['Flour, eggs and milk', 'Peas with bacon'] }));
