@@ -6,6 +6,9 @@ import { siteUrl } from './site.ts';
 export type Found = Omit<Draft, 'id' | 'course'>;
 
 const maxBytes = 3_000_000;
+/** Some food blogs print what each ingredient cost, as in "1 onion (diced, $0.78)". */
+export const withoutPrice = (line: string) => line.replace(/\s*\(\s*[$£€]\d+(?:\.\d+)?\**\s*\)|[,\s]*[$£€]\d+(?:\.\d+)?\**(?=\s*(?:\)|$))/g, '').trim();
+
 const unreadable = () => new ApiError(422, 'unreadable', 'Rusk couldn’t find a recipe on that page. Copy the ingredients and steps in instead.');
 
 /** True for addresses inside a private network, which a visitor must never reach through us. */
@@ -161,7 +164,7 @@ export function readRecipe(html: string, source: string): Found {
     }
     const node = findRecipe(data);
     if (!node) continue;
-    const ingredients = list(node.recipeIngredient).map(plain).filter(Boolean);
+    const ingredients = list(node.recipeIngredient).map(plain).map(withoutPrice).filter(Boolean);
     if (!ingredients.length) continue;
     const serves = Number(list(node.recipeYield).map(String).join(' ').match(/\d+/)?.[0]);
     const time = readMinutes(node.totalTime) ?? ((readMinutes(node.prepTime) ?? 0) + (readMinutes(node.cookTime) ?? 0) || null);
