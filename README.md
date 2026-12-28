@@ -1,6 +1,6 @@
 # Rusk
 
-Rusk knows how long your food keeps and picks a dinner that uses it in time. It plans the week around what goes off first, writes the shopping list, and reads the recipe out one step at a time. It runs in the browser and installs to a phone's home screen.
+Rusk knows how long your food keeps and picks a dinner that uses it in time. It plans the week around what goes off first, writes the shopping list, and reads the recipe out one step at a time. It runs in the browser and installs to a phone's home screen. **[Open Rusk](https://rusk.maniishaachakraborty.workers.dev)**
 
 It began as a prototype called Forkcast. That code is in this repository's history.
 
@@ -29,20 +29,22 @@ npm run dev
 | `npm run build && npm run test:e2e` | Walks through the app and website in Chromium |
 | `npm run typecheck` | Checks types |
 | `npm run measure` | Repeats the simulation above, in about a minute |
+| `npm run map` | Redraws the map below from the architecture notes |
 | `npm run db:migrate` | Applies `db/migrations` to `DATABASE_URL` |
 | `npm run import:recipes -- <folder>` | Rebuilds the recipes from a checkout of Public Domain Recipes |
 
 ## How it fits together
 
-- `src/domain` holds the rules as plain functions: reading an ingredient line, working out a use-by day, ranking dinners, filling a week, adding up a list. The server and the phone run the same code.
-- `src/server` keeps kitchens in Postgres. Every change locks its kitchen, so two phones can't leave a half-built list.
-- `src/app/api/v1` is the API. `/developers` describes it, and `/api/v1/openapi.json` is generated from the same schemas that check each request.
-- `src/app/mcp` is the MCP server for AI assistants. Its tools live in `src/server/tools.ts`, and the ones that touch a kitchen need that kitchen's API key.
-- `src/client` is the phone app. A change shows at once, waits in a queue, and is sent when there is signal.
-- A kitchen's own recipes are stored as typed in `kitchen_recipes`, and nobody else can see them. `src/server/import.ts` reads one from a link, using the recipe data sites publish for search engines.
-- `data` holds 209 recipes and 260 foods.
+<a href="docs/architecture/README.md"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/map-dark.svg">
+  <img src="docs/architecture/map-light.svg" alt="A graph of Rusk's parts and the decisions behind them. The API and the rules have the most links.">
+</picture></a>
 
-There are no accounts. A kitchen opens with a cookie, a one-time invite, a recovery key or an API key, and only hashes of those are stored.
+Each dot is a note in [docs/architecture](docs/architecture/README.md), and each line is a link between two of them. The folder also opens as an Obsidian vault.
+
+- [Flows](docs/architecture/flows.md) follows three requests from the phone to the database and back.
+- [Security](docs/architecture/security.md) says what is trusted, and why a visitor can't run up a bill.
+- [One set of rules](docs/architecture/decisions/one-set-of-rules.md), [No model inside](docs/architecture/decisions/no-model-inside.md) and five more notes give the reasons, with what each choice cost.
 
 ## Put it online
 
