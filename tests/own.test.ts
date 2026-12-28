@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { createServer, type AddressInfo } from 'node:net';
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { apply, toRequest } from '../src/client/actions.ts';
 import { addDays } from '../src/domain/dates.ts';
@@ -7,7 +8,7 @@ import { parseLine } from '../src/domain/parse.ts';
 import { suits } from '../src/domain/rank.ts';
 import { calendar } from '../src/server/calendar.ts';
 import { embedded, type Database } from '../src/server/db.ts';
-import { importRecipe, privateAddress, publicUrl, readMinutes, readRecipe } from '../src/server/import.ts';
+import { guardedFetch, importRecipe, privateAddress, publicUrl, readMinutes, readRecipe } from '../src/server/import.ts';
 import * as kitchens from '../src/server/kitchens.ts';
 import { migrate } from '../src/server/migrations.ts';
 import { ownRecipe } from '../src/server/schemas.ts';
@@ -114,7 +115,6 @@ describe('reading a link', () => {
   const html = (body: string, headers = {}) => new Response(body, { headers: { 'content-type': 'text/html', ...headers } });
   const soup = { '@type': ['Recipe'], name: 'Leek &amp; potato soup', recipeIngredient: ['2 leeks', '<b>&frac12;</b> onion'], totalTime: 'PT1H5M', recipeYield: ['4', '4 servings'],
     recipeInstructions: [{ '@type': 'HowToSection', name: 'Soup', itemListElement: [{ '@type': 'HowToStep', text: 'Chop.' }, { '@type': 'HowToStep', text: 'Boil &#39;til soft.' }] }] };
-  const anyHost = async () => undefined;
 
   test('finds the recipe however the site nests it', () => {
     const want = { title: 'Leek & potato soup', minutes: 65, serves: 4, ingredients: ['2 leeks', '½ onion'], steps: ['Chop.', 'Boil \'til soft.'] };
@@ -135,18 +135,33 @@ describe('reading a link', () => {
   test('checks every redirect', async () => {
     const calls: string[] = [];
     const to = (location: string) => async (url: string) => { calls.push(url); return new Response(null, { status: 302, headers: { location } }); };
-    await expect(importRecipe('https://a.com/x', to('http://169.254.169.254/latest'), anyHost)).rejects.toThrow(/full link/);
+    await expect(importRecipe('https://a.com/x', to('http://169.254.169.254/latest'))).rejects.toThrow(/full link/);
     expect(calls).toEqual(['https://a.com/x']);
-    await expect(importRecipe('https://a.com/x', to('/again'), anyHost)).rejects.toMatchObject({ status: 422 });
+    await expect(importRecipe('https://a.com/x', to('/again'))).rejects.toMatchObject({ status: 422 });
     expect(calls).toHaveLength(5);
   });
+  test('never connects to a name that leads to a private address', async () => {
+    let connections = 0;
+    const server = createServer(socket => { connections += 1; socket.destroy(); });
+    await new Promise<void>(ready => { server.listen(0, '127.0.0.1', ready); });
+    const { port } = server.address() as AddressInfo;
+    await expect(guardedFetch(`https://localhost:${port}/`, { headers: {}, redirect: 'manual', signal: AbortSignal.timeout(3000) })).rejects.toThrow(/not a public address/);
+    server.close();
+    expect(connections).toBe(0);
+  });
+  test('keeps every step and ingredient of a long recipe, so the form can say it is too long', () => {
+    const long = readRecipe(page({ ...soup, recipeIngredient: Array(70).fill('1 leek'), recipeInstructions: [...Array(45).fill('Stir.'), 'x'.repeat(2000)] }), 'https://a.com/x');
+    expect([long.ingredients.length, long.steps.length, long.steps.at(-1)!.length]).toEqual([70, 46, 2000]);
+    expect(ownRecipe.safeParse(long).success).toBe(false);
+    expect(() => readRecipe(page({ ...soup, recipeInstructions: 'x'.repeat(70_000) }), 'https://a.com/x')).toThrow(/too long/);
+  });
   test('gives up politely on closed, wrong and endless pages', async () => {
-    await expect(importRecipe('https://a.com/x', async () => new Response('no', { status: 403 }), anyHost)).rejects.toMatchObject({ code: 'closed' });
-    await expect(importRecipe('https://a.com/x', async () => new Response('{}', { headers: { 'content-type': 'application/json' } }), anyHost)).rejects.toMatchObject({ code: 'closed' });
+    await expect(importRecipe('https://a.com/x', async () => new Response('no', { status: 403 }))).rejects.toMatchObject({ code: 'closed' });
+    await expect(importRecipe('https://a.com/x', async () => new Response('{}', { headers: { 'content-type': 'application/json' } }))).rejects.toMatchObject({ code: 'closed' });
     let sent = 0;
     const endless = new ReadableStream({ pull(stream) { sent += 1; stream.enqueue(new Uint8Array(500_000)); } });
-    await expect(importRecipe('https://a.com/x', async () => new Response(endless, { headers: { 'content-type': 'text/html' } }), anyHost)).rejects.toMatchObject({ code: 'unreadable' });
+    await expect(importRecipe('https://a.com/x', async () => new Response(endless, { headers: { 'content-type': 'text/html' } }))).rejects.toMatchObject({ code: 'unreadable' });
     expect(sent).toBeLessThan(12);
-    expect((await importRecipe('https://a.com/x', async () => html(page(soup)), anyHost)).source).toBe('https://a.com/x');
+    expect((await importRecipe('https://a.com/x', async () => html(page(soup)))).source).toBe('https://a.com/x');
   });
 });

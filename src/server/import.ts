@@ -37,23 +37,40 @@ export function publicUrl(text: string): URL {
   return url;
 }
 
-async function checkAddress(host: string): Promise<void> {
-  // A Cloudflare Worker has no private network behind it. Any other server does.
-  if (worker()) return;
-  const { lookup } = await import('node:dns/promises');
-  const found = await lookup(host, { all: true }).catch(() => []);
-  if (!found.length || found.some(entry => privateAddress(entry.address))) throw new ApiError(400, 'bad_link', 'Rusk can’t open that address.');
-}
+type Fetcher = (url: string, init: { headers: Record<string, string>; redirect: 'manual'; signal: AbortSignal }) => Promise<Response>;
 
-type Fetcher = (url: string, init: RequestInit) => Promise<Response>;
+/**
+ * Fetches from a server that has a private network behind it. The address is checked as the connection opens,
+ * so a name that changes between a check and the request can't lead inside.
+ */
+export const guardedFetch: Fetcher = async (url, { headers, signal }) => {
+  const [{ request }, { lookup }, { Readable }] = await Promise.all([import('node:https'), import('node:dns'), import('node:stream')]);
+  return new Promise((resolve, reject) => {
+    request(url, {
+      signal, agent: false, headers: { ...headers, 'Accept-Encoding': 'identity' },
+      lookup: (host, options, done) => lookup(host, { ...options, all: true }, (error, found) => {
+        const wrong = error ?? (!found.length || found.some(entry => privateAddress(entry.address)) ? new Error(`${host} is not a public address`) : null);
+        if (wrong) done(wrong, '', 0);
+        else if (options.all) done(null, found);
+        else done(null, found[0]!.address, found[0]!.family);
+      }),
+    }, answer => {
+      const status = answer.statusCode ?? 502;
+      const kept = new Headers();
+      for (const name of ['content-type', 'location'] as const) if (answer.headers[name]) kept.set(name, answer.headers[name]);
+      const empty = [101, 204, 205, 304].includes(status);
+      if (empty) answer.resume();
+      resolve(new Response(empty ? null : Readable.toWeb(answer) as ReadableStream, { status: empty ? 204 : status, headers: kept }));
+    }).on('error', reject).end();
+  });
+};
 
 /** Fetches a page, checking every hop, and stops once it is too big to be a recipe. */
-async function readPage(start: URL, fetcher: Fetcher, check: (host: string) => Promise<void>): Promise<string> {
+async function readPage(start: URL, fetcher: Fetcher): Promise<string> {
   const closed = new ApiError(422, 'closed', 'That site wouldn’t let Rusk read the page. Copy the ingredients and steps in instead.');
   const signal = AbortSignal.timeout(9000);
   let url = start;
   for (let hop = 0; hop < 4; hop += 1) {
-    await check(url.hostname);
     let response: Response;
     try {
       response = await fetcher(url.href, { redirect: 'manual', signal, headers: { Accept: 'text/html', 'User-Agent': `Rusk/2.0 (${siteUrl})` } });
@@ -144,19 +161,23 @@ export function readRecipe(html: string, source: string): Found {
     }
     const node = findRecipe(data);
     if (!node) continue;
-    const ingredients = list(node.recipeIngredient).map(plain).filter(Boolean).slice(0, 60).map(line => line.slice(0, 200));
+    const ingredients = list(node.recipeIngredient).map(plain).filter(Boolean);
     if (!ingredients.length) continue;
     const serves = Number(list(node.recipeYield).map(String).join(' ').match(/\d+/)?.[0]);
     const time = readMinutes(node.totalTime) ?? ((readMinutes(node.prepTime) ?? 0) + (readMinutes(node.cookTime) ?? 0) || null);
-    return {
+    const found: Found = {
       title: plain(node.name).slice(0, 80) || 'Untitled recipe', minutes: time, serves: serves >= 1 && serves <= 20 ? serves : null,
-      ingredients, steps: readSteps(node.recipeInstructions).slice(0, 40).map(step => step.slice(0, 1500)), source,
+      ingredients, steps: readSteps(node.recipeInstructions), source,
     };
+    // Nothing is cut off here. The form says what is too long, so the cook never saves a recipe with a step missing.
+    if (JSON.stringify(found).length > 60_000) throw new ApiError(422, 'too_long', 'That recipe is too long for Rusk.');
+    return found;
   }
   throw unreadable();
 }
 
-export async function importRecipe(link: string, fetcher: Fetcher = fetch, check = checkAddress): Promise<Found> {
+/** Cloudflare Workers have no private network behind them, and `global_fetch_strictly_public` keeps it so. Any other server does. */
+export async function importRecipe(link: string, fetcher: Fetcher = worker() ? fetch : guardedFetch): Promise<Found> {
   const url = publicUrl(link);
-  return readRecipe(await readPage(url, fetcher, check), url.href);
+  return readRecipe(await readPage(url, fetcher), url.href);
 }
