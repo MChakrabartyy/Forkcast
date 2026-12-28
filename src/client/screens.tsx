@@ -235,7 +235,7 @@ export function Shop() {
 const courses = [['all', 'All'], ['ready', 'Nothing to buy'], ['saved', 'Saved'], ['own', 'Yours'], ['dinner', 'Dinners'], ['soup', 'Soups'], ['light', 'Light'], ['breakfast', 'Breakfast'], ['side', 'Sides'], ['sweet', 'Sweet']] as const;
 
 export function Recipes() {
-  const { recipes, pantry, today, preferences, saved } = useKitchen();
+  const { recipes, pantry, today, preferences, saved, unsaved } = useKitchen();
   const [text, setText] = useState('');
   const [show, setShow] = useState<(typeof courses)[number][0]>('all');
   const [limit, setLimit] = useState(30);
@@ -250,6 +250,7 @@ export function Recipes() {
   }, [recipes, pantry, today, preferences, saved, show, text]);
   return <>
     <header className="top"><h1>Recipes</h1><A className="button plain" href="/app/recipes/new"><Icon name="add" size={19} />Add yours</A></header>
+    {unsaved.length > 0 && <p style={{ margin: '12px 0' }}>“{unsaved[0]!.title}” wasn’t saved. <A className="link" href="/app/recipes/new">Finish it</A></p>}
     <div className="search"><Icon name="search" size={21} /><input className="field" type="search" value={text} onChange={event => setText(event.target.value)} placeholder="A dish or an ingredient" aria-label="Search recipes" /></div>
     <div style={{ margin: '12px 0' }}><Chips label="Show" options={courses} value={show} onChange={value => { setShow(value); setLimit(30); }} /></div>
     {found.length > 0 ? <ul className="list">{found.slice(0, limit).map(result => <RecipeRow key={result.recipe.id} result={result} today={today} />)}</ul>

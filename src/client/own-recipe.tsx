@@ -1,18 +1,21 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { splitLines, toDraft, type Draft } from '../domain/own.ts';
+import { noRoom, splitLines, toDraft, type Draft } from '../domain/own.ts';
 import { parseLine } from '../domain/parse.ts';
 import type { Course, Recipe } from '../domain/types.ts';
 import { newId } from './add-food.tsx';
 import { Chips, Icon, Sheet } from './parts.tsx';
 import { back, go } from './route.tsx';
-import { act, say, send } from './store.ts';
+import { act, discard, say, send, useKitchen } from './store.ts';
 
 const kinds: readonly (readonly [Course, string])[] = [['dinner', 'Dinner'], ['soup', 'Soup'], ['light', 'Light'], ['breakfast', 'Breakfast'], ['side', 'Side'], ['sweet', 'Sweet']];
 const whole = (text: string, max: number) => Math.min(max, Math.max(0, Math.round(Number(text)) || 0)) || null;
 
 export function EditRecipe({ recipe }: { recipe?: Recipe }) {
-  const [draft] = useState<Draft>(() => recipe ? toDraft(recipe) : { id: newId(), title: '', course: 'dinner', minutes: null, serves: null, ingredients: [], steps: [], source: null });
+  const { own, unsaved } = useKitchen();
+  // A recipe the server refused comes back here, so it can be saved once there is room.
+  const [refused] = useState(() => recipe ? undefined : unsaved[0]);
+  const [draft] = useState<Draft>(() => recipe ? toDraft(recipe) : refused ?? { id: newId(), title: '', course: 'dinner', minutes: null, serves: null, ingredients: [], steps: [], source: null });
   const [link, setLink] = useState('');
   const [reading, setReading] = useState(false);
   const [problem, setProblem] = useState('');
@@ -49,7 +52,7 @@ export function EditRecipe({ recipe }: { recipe?: Recipe }) {
     const next: Draft = { id: draft.id, title: title.trim(), course, minutes: whole(time, 2880), serves: whole(serves, 20), ingredients: splitLines(ingredients), steps: splitLines(steps), source };
     const wrong = !next.title ? 'Give it a name.' : !next.ingredients.length ? 'Add at least one ingredient.' : !next.steps.length ? 'Add at least one step.'
       : next.ingredients.length > 60 ? 'Rusk takes up to 60 ingredients.' : next.ingredients.some(line => line.length > 200) ? 'Put each ingredient on its own line.'
-      : next.steps.length > 40 ? 'Rusk takes up to 40 steps.' : next.steps.some(step => step.length > 1500) || JSON.stringify(next).length > 15_900 ? 'That recipe is too long. Split up or shorten the steps.' : '';
+      : next.steps.length > 40 ? 'Rusk takes up to 40 steps.' : next.steps.some(step => step.length > 1500) || JSON.stringify(next).length > 15_900 ? 'That recipe is too long. Split up or shorten the steps.' : noRoom(own, next) ?? '';
     setProblem(wrong);
     if (wrong) return;
     act({ type: 'keepRecipe', draft: next });
@@ -60,7 +63,8 @@ export function EditRecipe({ recipe }: { recipe?: Recipe }) {
   return <>
     <header className="top"><button className="icon-button" aria-label="Back" onClick={() => back('/app/recipes')}><Icon name="back" /></button></header>
     <h1>{recipe ? 'Edit recipe' : 'Add your recipe'}</h1>
-    {!recipe && <form style={{ margin: '14px 0 26px' }} onSubmit={event => { event.preventDefault(); if (link.trim() && !reading) void read(); }}>
+    {refused && <p className="soft" style={{ margin: '14px 0 26px' }}>This one wasn’t saved, so here it is again.</p>}
+    {!recipe && !refused && <form style={{ margin: '14px 0 26px' }} onSubmit={event => { event.preventDefault(); if (link.trim() && !reading) void read(); }}>
       <label className="label" htmlFor="recipe-link">Copy it from a link</label>
       <div className="add-bar"><input id="recipe-link" className="field" type="text" inputMode="url" autoCapitalize="none" autoComplete="off" value={link} maxLength={500} placeholder="Paste a recipe’s address" onChange={event => setLink(event.target.value)} />
         <button className="button plain" disabled={!link.trim() || reading}>{reading ? 'Reading…' : 'Read it'}</button></div>
@@ -78,6 +82,7 @@ export function EditRecipe({ recipe }: { recipe?: Recipe }) {
       <div><p className="label" style={{ marginBottom: 6 }}>Kind</p><Chips wrap label="Kind" options={kinds} value={course} onChange={setCourse} /></div>
       {problem && <p role="alert"><strong>{problem}</strong></p>}
       <button className="button wide">Save recipe</button>
+      {refused && <button type="button" className="link danger" onClick={() => { discard(refused.id); go('/app/recipes', true); }}>Throw it away</button>}
       {recipe && <button type="button" className="link danger" onClick={() => setRemoving(true)}>Delete this recipe</button>}
     </form>
     {removing && <Sheet title="Delete it?" onClose={() => setRemoving(false)}><div className="stack">

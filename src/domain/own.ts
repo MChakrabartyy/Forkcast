@@ -15,6 +15,16 @@ export interface Draft {
   source: string | null;
 }
 
+/** How many recipes of its own a kitchen can hold, and how many characters they can add up to. */
+export const room = { recipes: 100, text: 300_000 };
+
+/** Says why another recipe doesn't fit, or returns null. The server has the last word, so this stops a little early. */
+export function noRoom(own: Recipe[], next: Draft): string | null {
+  const others = own.filter(recipe => recipe.id !== next.id).map(toDraft);
+  if (others.length >= room.recipes) return `Your kitchen holds up to ${room.recipes} recipes of its own. Delete one first.`;
+  return JSON.stringify([...others, next]).length > room.text * 0.95 ? 'Your own recipes take up all the room there is. Delete one first.' : null;
+}
+
 const meatWords = /\b(chicken|beef|pork|bacon|ham|lamb|veal|turkey|sausage|chorizo|duck|meat|rabbit|venison|lard)\b/i;
 
 function flagsIn(line: Line): string[] {

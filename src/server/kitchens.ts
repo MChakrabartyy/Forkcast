@@ -5,7 +5,7 @@ import { needsFor } from '../domain/groceries.ts';
 import { fillPlan } from '../domain/plan.ts';
 import { suggestUseBy } from '../domain/shelf.ts';
 import { defaultPreferences, type GroceryItem, type PantryItem, type Place, type PlannedMeal, type Preferences, type Recipe } from '../domain/types.ts';
-import { toRecipe, type Draft } from '../domain/own.ts';
+import { room, toRecipe, type Draft } from '../domain/own.ts';
 import { bookWith, recipes, recipesById } from './book.ts';
 import type { Database, Queryable } from './db.ts';
 import { ApiError, notFound } from './errors.ts';
@@ -117,7 +117,7 @@ export async function updateKitchen(db: Database, id: string, today: Day, input:
 }
 
 /** Far more than a home needs, and little enough that one kitchen can't fill the free database. */
-export const most = { foods: 500, groceries: 300, recipes: 100, recipeText: 300_000, dinnersADay: 20, outcomesADay: 300 };
+export const most = { foods: 500, groceries: 300, recipes: room.recipes, recipeText: room.text, dinnersADay: 20, outcomesADay: 300 };
 
 async function checkRoom(tx: Queryable, id: string, table: 'pantry_items' | 'grocery_items' | 'kitchen_recipes', max: number, what: string): Promise<void> {
   const [row] = await tx.query<{ count: number }>(`select count(*)::int as count from ${table} where kitchen_id = $1`, [id]);
